@@ -46,7 +46,24 @@ final class Loader {
                 found.put(ai.packageName, a);
             }
         }
+        if (!found.containsKey(ONLINE)) {
+            App a = old.get(ONLINE);
+            found.put(ONLINE, a != null && a.missing ? a : online(ctx, u));
+        }
         return new ArrayList<>(found.values());
+    }
+
+    private static final String ONLINE = "com.serambi.tv";
+
+    /** Ikon Djie TV Online sebelum aplikasinya terpasang. */
+    private static App online(Context c, float u) {
+        App a = new App();
+        a.name = new ComponentName(ONLINE, ONLINE + ".Main");
+        a.leanback = a.missing = true;
+        a.label = "Djie TV Online";
+        a.category = App.TONTONAN;
+        cards(a, null, Art.icon(c.getDrawable(R.drawable.logo_online)), u);
+        return a;
     }
 
     private static App build(PackageManager pm, ActivityInfo ai, boolean lean, float u) {
@@ -55,12 +72,14 @@ final class Loader {
         a.leanback = lean;
         a.label = String.valueOf(ai.loadLabel(pm)).trim();
         a.category = category(ai.applicationInfo);
-        Bitmap icon = Art.icon(ai.loadIcon(pm));
-        Drawable banner = ai.loadBanner(pm);
+        cards(a, ai.loadBanner(pm), Art.icon(ai.loadIcon(pm)), u);
+        return a;
+    }
+
+    private static void cards(App a, Drawable banner, Bitmap icon, float u) {
         int color = Art.dominant(icon);
         a.wideCard = Tile.bake(Art.wide(banner, icon, color), Tile.WIDE, 0, Math.round(146 * u), Math.round(82 * u), u, 0);
         a.iconCard = Tile.bake(icon, Tile.ICON, color, Math.round(78 * u), Math.round(78 * u), u, 0);
-        return a;
     }
 
     private static int category(ApplicationInfo i) {

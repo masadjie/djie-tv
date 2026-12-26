@@ -14,6 +14,8 @@ final class App {
     /** Dua kartu siap tempel. */
     Bitmap wideCard, iconCard;
     long lastOpened;
+    /** Belum terpasang; membukanya menawarkan unduhan. */
+    boolean missing;
 
     String pkg() { return name.getPackageName(); }
 

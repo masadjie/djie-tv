@@ -39,6 +39,8 @@ final class Update {
 
     /** Dipanggil bila pemasangan gagal atau dibatalkan. */
     static Runnable failed;
+    /** Dipanggil sekali setelah pemasangan yang sedang ditunggu berhasil. */
+    static Runnable placed;
 
     static final class Item {
         String pkg, version, url, sha, news;
@@ -68,14 +70,8 @@ final class Update {
                 for (String p : pkgs) {
                     JSONObject j = o.optJSONObject(p);
                     long has = installed(c, p);
-                    if (j == null || has < 0 || j.getInt("kode") <= has || !j.getString("url").startsWith(HOME + "download/")) continue;
-                    Item i = new Item();
-                    i.pkg = p;
-                    i.code = j.getInt("kode");
-                    i.version = j.getString("versi");
-                    i.url = j.getString("url");
-                    i.sha = j.getString("sha256");
-                    i.news = j.optString("baru");
+                    if (j == null || has < 0 || j.getInt("kode") <= has) continue;
+                    Item i = item(p, j);
                     long wait = store(c).getLong("nanti_" + p + i.code, 0);
                     if (now || time < wait || time - wait > QUIET) l.add(i);
                 }
@@ -83,6 +79,30 @@ final class Update {
             List<Item> r = l;
             if (now || r != null && !r.isEmpty()) UI.post(() -> done.accept(r));
         }, "Pembaruan").start();
+    }
+
+    /** Mencari satu aplikasi yang belum terpasang; null bila tidak tersambung. */
+    static void find(String pkg, Consumer<Item> done) {
+        new Thread(() -> {
+            Item i = null;
+            try { i = item(pkg, new JSONObject(new String(read(HOME + "latest/download/versi.json"), "UTF-8")).getJSONObject(pkg)); }
+            catch (Exception e) { Log.i("Serambi", "Unduhan belum ditemukan: " + e); }
+            Item r = i;
+            UI.post(() -> done.accept(r));
+        }, "Cari unduhan").start();
+    }
+
+    /** Unduhan hanya diterima dari halaman rilis resmi. */
+    private static Item item(String pkg, JSONObject j) throws org.json.JSONException, IOException {
+        if (!j.getString("url").startsWith(HOME + "download/")) throw new IOException("alamat unduhan asing");
+        Item i = new Item();
+        i.pkg = pkg;
+        i.code = j.getInt("kode");
+        i.version = j.getString("versi");
+        i.url = j.getString("url");
+        i.sha = j.getString("sha256");
+        i.news = j.optString("baru");
+        return i;
     }
 
     private static long installed(Context c, String p) {
@@ -168,7 +188,12 @@ final class Update {
                 if (ask != null) c.startActivity(ask.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             } else if (s != PackageInstaller.STATUS_SUCCESS) {
                 Log.w("Serambi", "Pemasangan: " + s + " " + i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE));
+                placed = null;
                 if (failed != null) failed.run();
+            } else if (placed != null) {
+                Runnable r = placed;
+                placed = null;
+                r.run();
             }
         }
     }

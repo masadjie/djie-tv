@@ -12,7 +12,6 @@
 [![Lisensi MIT](https://img.shields.io/badge/lisensi-MIT-7A4BC0?style=flat-square)](LICENSE)
 
 [![Unduh APK Djie TV](https://img.shields.io/badge/Unduh_APK-Djie_TV-E0784A?style=for-the-badge&logo=android&logoColor=white)](https://github.com/masadjie/djie-tv/releases/latest/download/djie-tv.apk)
-[![Unduh APK Djie TV Online](https://img.shields.io/badge/Unduh_APK-Djie_TV_Online-7A4BC0?style=for-the-badge&logo=android&logoColor=white)](https://github.com/masadjie/djie-tv/releases/latest/download/djie-tv-online.apk)
 
 [Halaman web dan video](https://masadjie.github.io/djie-tv/) · [Cara memasang](#cara-memasang) · [Laporkan masalah](https://github.com/masadjie/djie-tv/issues)
 
@@ -31,6 +30,7 @@
 - **Jam shalat.** Ada hitung mundur dan pengingat adzan untuk kota pilihanmu.
 - **Film dan aplikasi di satu layar.** Rekomendasi diambil dari aplikasi yang sudah terpasang di TV.
 - **TV online.** 98 saluran nasional, daerah, islami, anak, dan mancanegara. Yang sedang siaran juga muncul di beranda.
+- **Blokir iklan.** Alamat iklan dan pelacak di aplikasi dan situs ditolak lewat DNS. Nyalakan dari menu samping.
 - **Mode cozy.** Delapan suasana tenang saat TV didiamkan.
 - **Mode anak.** Orang tua memilih aplikasi dan film yang boleh dibuka, lalu menguncinya dengan PIN.
 - **Pembaruan dari TV.** Djie TV memberi tahu kalau ada versi baru, dan kamu yang memutuskan kapan memasangnya.
@@ -47,9 +47,12 @@ Empat suasana lainnya: Lentera, Hujan di kabin, Masjid malam, dan Layar gelap ya
 
 ## Cara memasang
 
-1. Unduh [djie-tv.apk](https://github.com/masadjie/djie-tv/releases/latest/download/djie-tv.apk). Untuk TV online, unduh juga [djie-tv-online.apk](https://github.com/masadjie/djie-tv/releases/latest/download/djie-tv-online.apk).
+1. Unduh [djie-tv.apk](https://github.com/masadjie/djie-tv/releases/latest/download/djie-tv.apk). Cukup satu berkas ini.
 2. Salin ke flashdisk, colokkan ke TV, lalu buka APK-nya dari pengelola berkas. Izinkan pemasangan dari sumber itu saat TV bertanya.
 3. Tekan tombol Home, lalu pilih **Djie TV**.
+4. Mau nonton TV online? Di Djie TV, tekan kiri untuk membuka menu samping, pilih **Sumber TV**, lalu **TV online**. Djie TV mengunduh dan memasangkannya, kamu tinggal menyetujui.
+
+Kalau Google Play Protect menawarkan pemindaian saat memasang, pilih **Pindai aplikasi**, lalu lanjutkan.
 
 <details>
 <summary><b>Memasang dari laptop lewat Wi-Fi</b></summary>
@@ -113,6 +116,15 @@ Butuh Android SDK (platform 34, build-tools 36.0.0) dan JDK 17 ke atas, misalnya
 APK rakitanmu memakai kunci debug komputermu, jadi tidak bisa menimpa APK dari halaman rilis. Hapus dulu versi yang lama.
 
 Untuk pembaruan, aplikasi membaca `versi.json` di rilis terbaru, paling sering tiap enam jam. Unduhan baru dimulai setelah kamu setuju, sidik SHA-256-nya dicocokkan, dan Android tetap meminta persetujuan. Berkas rilis disiapkan oleh `rilis.sh`.
+
+## Cara kerja blokir iklan
+
+Djie TV memakai izin VPN Android hanya untuk pertanyaan alamat situs (DNS). Pertanyaan itu diteruskan ke [AdGuard DNS](https://adguard-dns.io/) lewat sambungan terenkripsi, dan alamat iklan ditolak di sana. Bila jaringanmu menutup sambungan terenkripsi itu, dipakai DNS biasa ke AdGuard. Video, kata sandi, dan isi lalu lintas lain tidak lewat Djie TV.
+
+- Iklan di dalam video YouTube tetap tampil, karena dikirim dari alamat yang sama dengan videonya.
+- Android hanya mengizinkan satu VPN dalam satu waktu. Menyalakan VPN lain akan mematikan pemblokir ini.
+- Kalau TV sudah memakai DNS pribadi, pemblokir ini tidak dipakai.
+- Fitur ini mati sejak awal. Kodenya ada di [`Shield.java`](launcher-tv/src/com/kaca/launcher/Shield.java).
 
 ## Siaran, logo, dan data
 

@@ -83,6 +83,7 @@ footer{padding:44px 0 64px;border-top:1px solid var(--garis);font-size:15px;colo
       <div><h3>Jam shalat dan pengingat adzan</h3><p class="redup">Hitung mundur ke waktu berikutnya untuk kota mana pun. Suara bawaannya nada lembut.</p></div>
       <div><h3>Tontonan dan aplikasi</h3><p class="redup">Rekomendasi dari aplikasi yang sudah ada di TV tampil bersama aplikasinya.</p></div>
       <div><h3>Djie TV Online</h3><p class="redup">98 saluran nasional, daerah, islami, anak, dan mancanegara. Yang sedang siaran juga muncul di layar utama. Pilih dari daftar, ketik nomornya, atau ganti dengan tombol atas dan bawah.</p></div>
+      <div><h3>Blokir iklan</h3><p class="redup">Iklan dan pelacak di aplikasi dan situs ditolak lewat AdGuard DNS. Nyalakan sekali dari menu samping. Iklan di dalam video YouTube tetap tampil.</p></div>
       <div><h3>Mode cozy dengan 8 suasana</h3><p class="redup">Saat TV didiamkan, layarnya berubah jadi kabin malam, api unggun, danau senja, dan lainnya. Pilih yang paling kamu suka.</p></div>
       <div><h3>Mode anak</h3><p class="redup">Orang tua memilih aplikasi dan film yang boleh dibuka, lalu menguncinya dengan PIN.</p></div>
       <div><h3>Pembaruan langsung dari TV</h3><p class="redup">Djie TV memberi tahu bila ada versi baru. Kamu yang memutuskan kapan memasangnya.</p></div>
@@ -95,17 +96,16 @@ footer{padding:44px 0 64px;border-top:1px solid var(--garis);font-size:15px;colo
   <h2>Cara memasang</h2>
   <p class="redup">Untuk TV dengan Android 9 ke atas. Ini versi beta dan baru dicoba di satu TV TCL.</p>
   <ol>
-    <li><div><h3>Unduh APK-nya</h3><p>Djie TV adalah launcher-nya. Djie TV Online berisi saluran TV, dan boleh dipasang belakangan.</p><p style="margin-top:14px">
-      <a class="tombol" href="https://github.com/masadjie/djie-tv/releases/latest/download/djie-tv.apk">Unduh APK Djie TV</a>
-      <a class="tombol kaca" href="https://github.com/masadjie/djie-tv/releases/latest/download/djie-tv-online.apk">Unduh APK Djie TV Online</a></p></div></li>
-    <li><div><h3>Pindahkan ke TV dan pasang</h3><p>Salin kedua APK ke flashdisk, colokkan ke TV, lalu buka dari aplikasi pengelola berkas di TV. Saat TV bertanya, izinkan pemasangan dari sumber itu dan pilih Pasang. Nama menunya bisa berbeda di tiap merek.</p>
+    <li><div><h3>Unduh APK-nya</h3><p>Cukup satu berkas ini. TV online diunduh nanti, langsung dari dalam Djie TV.</p><p style="margin-top:14px">
+      <a class="tombol" href="https://github.com/masadjie/djie-tv/releases/latest/download/djie-tv.apk">Unduh APK Djie TV</a></p></div></li>
+    <li><div><h3>Pindahkan ke TV dan pasang</h3><p>Salin APK itu ke flashdisk, colokkan ke TV, lalu buka dari aplikasi pengelola berkas di TV. Saat TV bertanya, izinkan pemasangan dari sumber itu dan pilih Pasang. Nama menunya bisa berbeda di tiap merek. Kalau Google Play Protect menawarkan pemindaian, pilih Pindai aplikasi, lalu lanjutkan.</p>
     <details><summary>Pakai laptop lewat Wi-Fi</summary><p>Di TV, buka Setelan, Sistem, Tentang, lalu tekan "Build" tujuh kali. Kembali ke Sistem, buka Opsi developer, dan nyalakan Debugging USB serta debugging jaringan. Alamat IP TV ada di Setelan, Jaringan.</p><p>Di laptop, pasang <a href="https://developer.android.com/tools/releases/platform-tools">Android Platform-Tools</a>, lalu buka terminal di folder unduhan. Ganti IP_TV dengan alamat TV-mu, dan pilih Izinkan saat TV bertanya.</p>
 <pre>adb connect IP_TV:5555
-adb install djie-tv.apk
-adb install djie-tv-online.apk</pre>
+adb install djie-tv.apk</pre>
       <p>Di Mac atau Linux, skrip <a href="https://github.com/masadjie/djie-tv/blob/main/pasang.sh">pasang.sh</a> mengerjakan semuanya dengan satu perintah:</p>
 <pre>./pasang.sh IP_TV --utama</pre><p>Setelah selesai, matikan lagi debugging jaringan supaya perangkat lain di Wi-Fi tidak bisa menyambung.</p></details></div></li>
     <li><div><h3>Jadikan layar utama</h3><p>Tekan tombol Home, lalu pilih Djie TV.</p></div></li>
+    <li><div><h3>Tambahkan TV online</h3><p>Di Djie TV, tekan kiri untuk membuka menu samping. Pilih Sumber TV, lalu TV online. Djie TV mengunduhnya untukmu, kamu tinggal menyetujui pemasangannya.</p></div></li>
   </ol>
   <details><summary>Tombol Home tetap membuka layar Google TV</summary><p>Sebagian Google TV selalu kembali ke layar bawaannya. Skrip <a href="https://github.com/masadjie/djie-tv/blob/main/jadikan-utama.sh">jadikan-utama.sh</a> menonaktifkan layar bawaan itu tanpa menghapusnya. Untuk mengembalikannya, jalankan <a href="https://github.com/masadjie/djie-tv/blob/main/launcher-tv/kembalikan-launcher-google.sh">kembalikan-launcher-google.sh</a>. Simpan skrip pengembali itu sebelum mulai.</p></details>
   <details><summary>Lupa PIN mode anak</summary><p>Jalankan <a href="https://github.com/masadjie/djie-tv/blob/main/launcher-tv/lupa-pin-anak.sh">lupa-pin-anak.sh</a> dari laptop yang sudah diizinkan TV.</p></details>
@@ -115,7 +115,7 @@ adb install djie-tv-online.apk</pre>
 
 <footer><div class="isi">
   <p>Djie TV tidak menyimpan atau menyiarkan ulang acara apa pun. Siaran diputar dari alamat atau pemutar milik stasiun, dan nama serta logo stasiun adalah milik masing-masing. Djie TV tidak berafiliasi dengan mereka. Stasiun yang ingin salurannya dihapus bisa membuka <a href="https://github.com/masadjie/djie-tv/issues">laporan di GitHub</a>.</p>
-  <p>Tidak ada iklan dan pelacak dari Djie TV. Data cuaca dari <a href="https://open-meteo.com/">Open-Meteo.com</a>.</p>
+  <p>Tidak ada iklan dan pelacak dari Djie TV. Bila blokir iklan dinyalakan, pertanyaan alamat situs dijawab oleh <a href="https://adguard-dns.io/">AdGuard DNS</a>. Data cuaca dari <a href="https://open-meteo.com/">Open-Meteo.com</a>.</p>
   <p><a href="https://github.com/masadjie/djie-tv">Kode sumber (MIT)</a></p>
 </div></footer>
 <script>if(matchMedia('(prefers-reduced-motion:reduce)').matches){const v=document.getElementById('rumah');v.removeAttribute('autoplay');v.pause()}</script>

@@ -240,6 +240,7 @@ public final class MainActivity extends Activity {
         store.forgetPin(Settings.Global.getString(getContentResolver(), "serambi_lupa_pin"));
         if (kids != store.kids()) applyKids();
         Guard.update(this, kids);
+        Shield.update(this, store.shield());
         enter();
         waitIdle();
         backdrop.setAwake(true);
@@ -453,6 +454,7 @@ public final class MainActivity extends Activity {
         side.setPadding(d(8), d(8), d(8), d(8));
         addTool(R.drawable.ic_cozy, T.s("Mode cozy"), () -> { if (!go(back, indexOf(back))) go(TABS, tab); pickCalm(); });
         addTool(R.drawable.ic_sumber, T.s("Sumber TV"), this::openTv);
+        addTool(R.drawable.ic_perisai, T.s("Blokir iklan"), this::openShield);
         addTool(R.drawable.ic_media, T.s("Pemutar media"), component("com.mediatek.wwtv.mediaplayer", ".mmp.MediaMainActivity"));
         addTool(R.drawable.ic_toko, "Play Store", component("com.android.vending", "com.google.android.finsky.tvmainactivity.TvMainActivity"));
         addTool(R.drawable.ic_setelan, T.s("Setelan"), new Intent(Settings.ACTION_SETTINGS));
@@ -477,9 +479,67 @@ public final class MainActivity extends Activity {
     private void openTv() {
         if (!go(back, indexOf(back))) go(TABS, tab);
         LinearLayout col = openPanel(T.s("Sumber TV"), T.s("Mau nonton lewat mana?"), 360);
-        choice(col, T.s("TV online  ·  saluran lewat internet"), () -> leave(() -> { if (launch(component(TV, ".Main").putExtra("anak", kids))) store.opened(TV); }));
+        choice(col, T.s("TV online  ·  saluran lewat internet"), this::openOnline);
         choice(col, T.s("TV offline  ·  antena dan HDMI"), () -> leave(() -> launch(component("com.mediatek.wwtv.tvcenter", ".nav.TurnkeyUiMainActivity"))));
         showPanel(0, true);
+    }
+
+    private void openOnline() {
+        try { getPackageManager().getPackageInfo(TV, 0); } catch (PackageManager.NameNotFoundException e) { fetchOnline(); return; }
+        leave(() -> { if (launch(component(TV, ".Main").putExtra("anak", kids))) store.opened(TV); });
+    }
+
+    /** Djie TV Online diunduh dari sini, jadi cukup satu APK yang dipasang sendiri. */
+    private void fetchOnline() {
+        if (kids) { Toast.makeText(this, T.s("Minta orang tua memasang Djie TV Online dulu"), Toast.LENGTH_LONG).show(); return; }
+        LinearLayout col = openPanel("Djie TV Online", T.s("98 saluran TV lewat internet. Unduhannya kurang dari 1 MB dan cukup sekali.")
+                + (getPackageManager().canRequestPackageInstalls() ? "" : "\n" + T.s("Android akan meminta izin memasang aplikasi: nyalakan untuk Djie TV, lalu pilih Instal.")), 400);
+        choice(col, T.s("Unduh dan pasang"), () -> {
+            Toast.makeText(this, T.s("Menyiapkan unduhan…"), Toast.LENGTH_SHORT).show();
+            Update.find(TV, i -> {
+                if (isDestroyed()) return;
+                if (i == null) { Toast.makeText(this, T.s("Belum bisa mengunduh. Periksa internet TV, lalu coba lagi."), Toast.LENGTH_LONG).show(); return; }
+                Update.placed = () -> { if (!isDestroyed() && !kids) ui.postDelayed(this::openOnline, 400); };
+                download(i, T.s("Mengunduh Djie TV Online"), T.s("Djie TV Online belum terpasang. Coba lagi dari Sumber TV."));
+            });
+        });
+        choice(col, T.s("Nanti saja"), () -> { });
+        showPanel(0, true);
+    }
+
+    private static final int ASK_VPN = 7;
+
+    /** Pemblokir iklan lewat DNS. Status dibaca dari keadaan yang sebenarnya, bukan dari pilihan yang tersimpan. */
+    private void openShield() {
+        if (!go(back, indexOf(back))) go(TABS, tab);
+        String own = Shield.system(this);
+        boolean on = Shield.running;
+        String note;
+        if (own != null) note = own.contains("adguard") ? T.s("Sudah menyala lewat setelan DNS di TV ini.") : T.s("TV ini memakai DNS pribadi lain, jadi pemblokir ini tidak bisa dipakai: ") + own;
+        else if (on) note = T.s("Menyala. Iklan dan pelacak yang diblokir: ") + Shield.blocked.get();
+        else note = T.s("Memblokir iklan dan pelacak di aplikasi dan situs lewat AdGuard DNS. Android akan meminta izin VPN; yang lewat hanya alamat situs, bukan isi tontonan.");
+        LinearLayout col = openPanel(T.s("Blokir iklan"), note + "\n" + T.s("Iklan di dalam video YouTube tetap tampil."), 400);
+        if (own == null) choice(col, T.s(on ? "Matikan" : "Nyalakan"), () -> { if (on) shield(false); else askShield(); });
+        choice(col, T.s("Tutup"), () -> { });
+        showPanel(0, true);
+    }
+
+    private void askShield() {
+        Intent i;
+        try { i = android.net.VpnService.prepare(this); } catch (RuntimeException e) { i = null; }
+        if (i == null) { shield(true); return; }
+        try { startActivityForResult(i, ASK_VPN); } catch (RuntimeException e) { Toast.makeText(this, T.s("TV ini tidak mendukung pemblokir iklan"), Toast.LENGTH_LONG).show(); }
+    }
+
+    private void shield(boolean on) {
+        store.setShield(on);
+        Shield.update(this, on);
+        Toast.makeText(this, T.s(on ? "Pemblokir iklan menyala" : "Pemblokir iklan mati"), Toast.LENGTH_SHORT).show();
+    }
+
+    @Override protected void onActivityResult(int code, int result, Intent data) {
+        super.onActivityResult(code, result, data);
+        if (code == ASK_VPN && result == RESULT_OK) shield(true);
     }
 
     /** Pembuka hanya tampil sekali setiap TV dinyalakan. */
@@ -962,6 +1022,7 @@ public final class MainActivity extends Activity {
     private void open(Object o) {
         if (o instanceof App) {
             App a = (App) o;
+            if (a.missing) { openOnline(); return; }
             leave(() -> {
                 Intent i = new Intent(Intent.ACTION_MAIN)
                         .addCategory(a.leanback ? Intent.CATEGORY_LEANBACK_LAUNCHER : Intent.CATEGORY_LAUNCHER)
@@ -1049,7 +1110,7 @@ public final class MainActivity extends Activity {
             choice(col, T.s("Buka"), () -> open(a));
             choice(col, store.pins().contains(a.pkg()) ? T.s("Lepas dari depan") : T.s("Taruh di depan"), () -> { store.togglePin(a.pkg()); renderRows(); });
             choice(col, store.hidden().contains(a.pkg()) ? T.s("Tampilkan lagi") : T.s("Sembunyikan dari Beranda"), () -> { store.toggleHidden(a.pkg()); renderRows(); });
-            choice(col, T.s("Info aplikasi"), () -> launch(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + a.pkg()))));
+            if (!a.missing) choice(col, T.s("Info aplikasi"), () -> launch(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + a.pkg()))));
             FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(d(300), -2);
             p.setMargins(d(14), d(18), d(14), d(14));
             panel.addView(col, p);
@@ -1311,14 +1372,19 @@ public final class MainActivity extends Activity {
     }
 
     private void upgrade(Update.Item i) {
-        LinearLayout col = openPanel(T.s("Mengunduh pembaruan"), T.s("Android akan bertanya sebelum memasang."), 340);
+        Update.placed = null;
+        download(i, T.s("Mengunduh pembaruan"), T.s("Pembaruan belum terpasang. Coba lagi dari menu profil."));
+    }
+
+    private void download(Update.Item i, String head, String bad) {
+        LinearLayout col = openPanel(head, T.s("Android akan bertanya sebelum memasang."), 340);
         TextView p = label(22, Color.WHITE, true);
         p.setPadding(d(14), 0, d(14), d(10));
         p.setText("0%");
         col.addView(p);
         choice(col, T.s("Sembunyikan"), () -> { });
         showPanel(0, true);
-        Runnable sad = () -> Toast.makeText(this, T.s("Pembaruan belum terpasang. Coba lagi dari menu profil."), Toast.LENGTH_LONG).show();
+        Runnable sad = () -> Toast.makeText(this, bad, Toast.LENGTH_LONG).show();
         Update.failed = sad;
         Update.install(this, i, n -> p.setText(n + "%"), ok -> { if (p.isAttachedToWindow()) closeMenu(); if (!ok) sad.run(); });
     }

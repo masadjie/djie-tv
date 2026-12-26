@@ -2,8 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="com.kaca.launcher"
-    android:versionCode="14"
-    android:versionName="0.14">
+    android:versionCode="15"
+    android:versionName="0.15">
 
     <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="34" />
     <uses-feature android:name="android.software.leanback" android:required="false" />
@@ -11,7 +11,9 @@
 
     <!-- Internet untuk daftar film, cuaca, pencarian kota, dan pembaruan. -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Memasang pembaruan aplikasi ini sendiri, setelah disetujui di layar TV. -->
+    <!-- Mengetahui apakah TV sudah memakai DNS pribadi sendiri. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Memasang Djie TV Online dan pembaruan, setelah disetujui di layar TV. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <!-- Perkiraan lokasi, hanya bila pengguna menekan "Pakai lokasi saat ini". -->
@@ -80,6 +82,13 @@
         <service android:name=".AdzanService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
         <service android:name=".Guard" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Mode anak: menutup aplikasi yang tidak diizinkan orang tua" />
+        </service>
+        <!-- Pemblokir iklan: hanya pertanyaan alamat situs (DNS), bukan isi lalu lintas. -->
+        <service android:name=".Shield" android:exported="false" android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+            <meta-data android:name="android.net.VpnService.SUPPORTS_ALWAYS_ON" android:value="false" />
         </service>
         <receiver android:name=".Update$Result" android:exported="false" />
         <receiver android:name=".Adzan" android:exported="false">

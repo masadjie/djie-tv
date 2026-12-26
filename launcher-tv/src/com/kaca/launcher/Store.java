@@ -76,6 +76,9 @@ final class Store {
         return true;
     }
 
+    boolean shield() { return p.getBoolean("iklan", false); }
+    void setShield(boolean on) { p.edit().putBoolean("iklan", on).commit(); }
+
     /** Pilihan lama hanya lentera (0) dan layar gelap (1). */
     int calmStyle() { return p.getInt("cozy_gaya", p.getInt("cozy", 0) == 1 ? Calm.DARK : Calm.LANTERN); }
     void setCalmStyle(int s) { p.edit().putInt("cozy_gaya", s).apply(); }
