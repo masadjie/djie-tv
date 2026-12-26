@@ -86,6 +86,13 @@ public final class MainActivity extends Activity {
     private final ExecutorService heroNet = Executors.newSingleThreadExecutor();
     private final Map<Integer, List<Film>> charts = new LinkedHashMap<>();
     private List<Shelf> shelves = new ArrayList<>();
+    /** Saluran Djie TV Online yang sedang siaran. */
+    private List<Film> live = new ArrayList<>();
+    private long liveAt;
+    private final Runnable readLive = this::loadLive;
+    private final android.database.ContentObserver liveWatch = new android.database.ContentObserver(ui) {
+        @Override public void onChange(boolean self) { ui.removeCallbacks(readLive); ui.postDelayed(readLive, 800); }
+    };
 
     private int tab = 0, section = ROWS, back = ROWS;
     private int sideIndex, heroIndex;
@@ -170,6 +177,7 @@ public final class MainActivity extends Activity {
         registerReceiver(packages, f);
         reload();
         net.execute(films::cleanUp);
+        try { getContentResolver().registerContentObserver(Previews.LIVE, true, liveWatch); } catch (RuntimeException ignored) { }
         for (int g : new int[]{Films.POPULAR, Films.FAMILY, Films.ACTION, Films.COMEDY}) loadChart(g, 0);
         if (checkSelfPermission(Previews.PERMISSION) == PackageManager.PERMISSION_GRANTED) watchShelves();
         else if (!store.asked()) { store.setAsked(); requestPermissions(new String[]{Previews.PERMISSION}, 1); }
@@ -191,6 +199,24 @@ public final class MainActivity extends Activity {
         net.execute(() -> {
             List<Shelf> l = Previews.load(getApplicationContext());
             ui.post(() -> { if (!isDestroyed()) { shelves = l; renderRows(); } });
+        });
+    }
+
+    private void loadLive() {
+        if (net.isShutdown()) return;
+        liveAt = android.os.SystemClock.elapsedRealtime();
+        net.execute(() -> {
+            List<Film> l = Previews.live(getApplicationContext());
+            ui.post(() -> {
+                if (isDestroyed()) return;
+                boolean same = l.size() == live.size();
+                for (int i = 0; same && i < l.size(); i++) same = l.get(i).same(live.get(i));
+                if (same) return;
+                // Kartu yang sama dipakai lagi supaya pilihan di layar tidak meloncat.
+                for (int i = 0; i < l.size(); i++) for (Film f : live) if (f.same(l.get(i))) l.set(i, f);
+                live = l;
+                renderRows();
+            });
         });
     }
 
@@ -224,6 +250,8 @@ public final class MainActivity extends Activity {
         if (AdzanService.playing >= 0) openRing(AdzanService.playing);
         ui.removeCallbacks(news);
         ui.postDelayed(news, 8000);
+        ui.removeCallbacks(readLive);
+        if (liveAt == 0 || android.os.SystemClock.elapsedRealtime() - liveAt > 10 * 60_000) ui.postDelayed(readLive, 2500);
     }
 
     @Override protected void onPause() {
@@ -271,6 +299,7 @@ public final class MainActivity extends Activity {
     @Override protected void onDestroy() {
         unregisterReceiver(packages);
         getContentResolver().unregisterContentObserver(observer);
+        getContentResolver().unregisterContentObserver(liveWatch);
         ui.removeCallbacksAndMessages(null);
         bg.shutdownNow();
         net.shutdownNow();
@@ -422,7 +451,7 @@ public final class MainActivity extends Activity {
         side = glassLine(LinearLayout.VERTICAL);
         side.setBackground(new Glass(d(28), Math.max(1, u), 0xD93A4152, 0xD9262B38));
         side.setPadding(d(8), d(8), d(8), d(8));
-        addTool(R.drawable.ic_cozy, T.s("Mode cozy"), () -> { if (!go(back, indexOf(back))) go(TABS, tab); openCalm(); });
+        addTool(R.drawable.ic_cozy, T.s("Mode cozy"), () -> { if (!go(back, indexOf(back))) go(TABS, tab); pickCalm(); });
         addTool(R.drawable.ic_sumber, T.s("Sumber TV"), this::openTv);
         addTool(R.drawable.ic_media, T.s("Pemutar media"), component("com.mediatek.wwtv.mediaplayer", ".mmp.MediaMainActivity"));
         addTool(R.drawable.ic_toko, "Play Store", component("com.android.vending", "com.google.android.finsky.tvmainactivity.TvMainActivity"));
@@ -444,7 +473,7 @@ public final class MainActivity extends Activity {
         if (store.newBoot(boot)) openIntro();
     }
 
-    /** TV offline lewat antena atau HDMI, TV online lewat Serambi TV. */
+    /** TV offline lewat antena atau HDMI, TV online lewat Djie TV Online. */
     private void openTv() {
         if (!go(back, indexOf(back))) go(TABS, tab);
         LinearLayout col = openPanel(T.s("Sumber TV"), T.s("Mau nonton lewat mana?"), 360);
@@ -586,7 +615,7 @@ public final class MainActivity extends Activity {
             if (a.category != b.category) return a.category - b.category;
             return a.label.compareToIgnoreCase(b.label);
         });
-        // Di Beranda urutannya: yang disematkan, Serambi TV, lalu yang paling sering terakhir dibuka.
+        // Di Beranda urutannya: yang disematkan, Djie TV Online, lalu yang paling sering terakhir dibuka.
         if (tab == 0) Collections.sort(list, (a, b) -> {
             int pa = pins.indexOf(a.pkg()), pb = pins.indexOf(b.pkg());
             if (pa != pb) return pa < 0 ? 1 : pb < 0 ? -1 : pa - pb;
@@ -614,6 +643,7 @@ public final class MainActivity extends Activity {
             if (!list.isEmpty() || !kids) addApps(T.s("Aplikasi"), list, false);
         } else if (tab != 4) addApps(T.s(TAB_NAMES[tab]), top, true);
         if (tab <= 1 && !kids) {
+            addFilms(T.s("TV online  ·  sedang siaran"), live);
             for (int i = 0; i < shelves.size() && i < (tab == 0 ? 4 : 10); i++) addFilms(shelves.get(i).title, shelves.get(i).films);
             addFilms(T.s("Film populer"), charts.get(Films.POPULAR));
             addFilms(T.s("Film anak & keluarga"), charts.get(Films.FAMILY));
@@ -651,6 +681,8 @@ public final class MainActivity extends Activity {
         for (int i = 0; i < 15 && out.size() < 16; i++) for (List<Film> l : from) if (i < l.size() && out.size() < 16 && seen.add(l.get(i).title.toLowerCase(ID))) out.add(l.get(i));
         List<Film> chart = charts.get(Films.POPULAR);
         for (int i = 0; chart != null && i < chart.size() && out.size() < 12; i++) if (seen.add(chart.get(i).title.toLowerCase(ID))) out.add(chart.get(i));
+        // Setiap dua film diselingi satu saluran TV online.
+        for (int i = 0, at = 2; i < live.size() && i < 8 && at <= out.size(); i++, at += 3) out.add(at, live.get(i));
         return out;
     }
 
@@ -724,7 +756,13 @@ public final class MainActivity extends Activity {
         if (list.isEmpty()) return;
         Line l = addLine(name, wide ? 82 : 78);
         // Ruang untuk nama di bawah ikon.
-        if (!wide) { l.icons = true; l.height += 22; }
+        if (!wide) {
+            l.icons = true;
+            l.height += 22;
+            l.row.line.setPadding(d(12), d(14), d(12), d(14 + 24));
+            l.row.getLayoutParams().height += d(24);
+            l.block.getLayoutParams().height += d(24);
+        }
         for (App a : list) addTile(l, new Tile(this, a, a.label, wide ? Tile.WIDE : Tile.ICON, wide ? a.wideCard : a.iconCard, u), wide ? 146 : 78, wide ? 82 : 78);
     }
 
@@ -928,7 +966,7 @@ public final class MainActivity extends Activity {
                 Intent i = new Intent(Intent.ACTION_MAIN)
                         .addCategory(a.leanback ? Intent.CATEGORY_LEANBACK_LAUNCHER : Intent.CATEGORY_LAUNCHER)
                         .setComponent(a.name);
-                // Serambi TV hanya menampilkan saluran anak bila dibuka dari mode anak.
+                // Djie TV Online hanya menampilkan saluran anak bila dibuka dari mode anak.
                 if (a.pkg().equals(TV)) i.putExtra("anak", kids);
                 if (launch(i)) store.opened(a.pkg());
             });
@@ -945,6 +983,7 @@ public final class MainActivity extends Activity {
             i.setSelector(null);
             if (i.getComponent() == null || !f.pkg.equals(i.getComponent().getPackageName())) { i.setComponent(null); i.setPackage(f.pkg); }
             i.setFlags(0);
+            if (f.pkg.equals(TV)) i.putExtra("anak", kids);
             if (launch(i)) store.opened(f.pkg);
         } catch (java.net.URISyntaxException e) { search(f); }
     }
@@ -1040,9 +1079,9 @@ public final class MainActivity extends Activity {
             col.addView(s);
             if (!f.chart) choice(col, T.s("Tonton di ") + f.app, () -> leave(() -> watch(f)));
             boolean clip = "com.google.android.youtube.tv".equals(f.pkg);
-            if (!f.chart && !kids) choice(col, store.kidFilm(f) ? T.s("Hapus dari mode anak") : T.s("Boleh di mode anak"), () -> store.toggleKidFilm(f));
-            if (!clip && !kids) choice(col, T.s("Cari tempat nonton"), () -> leave(() -> search(f)));
-            if (!clip && !kids) choice(col, T.s("Lihat trailer di YouTube"), () -> leave(() -> trailer(f)));
+            if (!f.chart && !kids && (!f.live || f.kid)) choice(col, store.kidFilm(f) ? T.s("Hapus dari mode anak") : T.s("Boleh di mode anak"), () -> store.toggleKidFilm(f));
+            if (!clip && !kids && !f.live) choice(col, T.s("Cari tempat nonton"), () -> leave(() -> search(f)));
+            if (!clip && !kids && !f.live) choice(col, T.s("Lihat trailer di YouTube"), () -> leave(() -> trailer(f)));
             FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(d(360), -2, Gravity.CENTER_VERTICAL);
             p.setMargins(d(tall ? 220 : 324), d(22), d(24), d(22));
             panel.addView(col, p);
@@ -1263,9 +1302,9 @@ public final class MainActivity extends Activity {
             return;
         }
         StringBuilder s = new StringBuilder();
-        for (Update.Item i : l) s.append(s.length() > 0 ? "\n" : "").append(i.pkg.equals(TV) ? "Serambi TV " : "Serambi ").append(i.version).append(i.news.isEmpty() ? "" : "  ·  " + i.news);
+        for (Update.Item i : l) s.append(s.length() > 0 ? "\n" : "").append(i.pkg.equals(TV) ? "Djie TV Online " : "Djie TV ").append(i.version).append(i.news.isEmpty() ? "" : "  ·  " + i.news);
         LinearLayout col = openPanel(T.s("Versi baru tersedia"), s.toString(), 400);
-        // Serambi TV didahulukan: memasang Serambi sendiri akan memuat ulang layar ini.
+        // Djie TV Online didahulukan: memasang Djie TV sendiri akan memuat ulang layar ini.
         choice(col, T.s("Perbarui sekarang"), () -> upgrade(l.get(l.size() - 1)));
         choice(col, T.s("Nanti saja"), () -> Update.later(this, l));
         showPanel(0, true);
@@ -1507,6 +1546,50 @@ public final class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- mode cozy
 
+    /** Memilih suasana mode cozy dari gambar kecilnya. */
+    private void pickCalm() {
+        LinearLayout col = openPanel(T.s("Mode cozy"), T.s("Pilih suasana. Tampil juga sendiri saat TV didiamkan."), 720);
+        columns = 4;
+        android.widget.GridLayout grid = new android.widget.GridLayout(this);
+        grid.setColumnCount(columns);
+        grid.setClipChildren(false);
+        int[] art = {R.drawable.cozy_0, R.drawable.cozy_1, R.drawable.cozy_2, R.drawable.cozy_3, R.drawable.cozy_4, R.drawable.cozy_5, R.drawable.cozy_6, R.drawable.cozy_7};
+        for (int i = 0; i < Calm.STYLES; i++) {
+            int n = i;
+            LinearLayout box = new LinearLayout(this);
+            box.setOrientation(LinearLayout.VERTICAL);
+            box.setClipChildren(false);
+            box.setFocusable(true);
+            box.setClickable(true);
+            box.setDefaultFocusHighlightEnabled(false);
+            box.setId(View.generateViewId());
+            ImageView pic = new ImageView(this);
+            pic.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            pic.setPadding(d(3), d(3), d(3), d(3));
+            pic.setImageResource(art[i]);
+            pic.setClipToOutline(true);
+            pic.setBackground(new Glass(d(14), 0, 0x33FFFFFF, 0x26FFFFFF));
+            box.addView(pic, new LinearLayout.LayoutParams(d(158), d(89)));
+            TextView t = label(13, 0xCCFFFFFF, true);
+            t.setText(T.s(Calm.NAMES[i]));
+            t.setGravity(Gravity.CENTER);
+            t.setPadding(0, d(7), 0, 0);
+            box.addView(t, new LinearLayout.LayoutParams(d(158), -2));
+            box.setOnFocusChangeListener((v, f) -> {
+                pic.setBackground(new Glass(d(14), 0, f ? 0xFFFFFFFF : 0x33FFFFFF, f ? 0xFFFFFFFF : 0x26FFFFFF));
+                t.setTextColor(f ? Color.WHITE : 0xCCFFFFFF);
+                Spring.to(v, Spring.SCALE, f ? 1.07f : 1, .35f, .7f);
+            });
+            box.setOnClickListener(v -> { store.setCalmStyle(n); openCalm(); });
+            choices.add(box);
+            android.widget.GridLayout.LayoutParams p = new android.widget.GridLayout.LayoutParams();
+            p.setMargins(d(10), d(6), d(10), d(8));
+            grid.addView(box, p);
+        }
+        col.addView(grid);
+        showPanel(store.calmStyle(), true);
+    }
+
     private void openCalm() {
         if (calm != null || ring != null) return;
         closeMenu();
@@ -1729,7 +1812,7 @@ public final class MainActivity extends Activity {
         if (calm != null && k != KeyEvent.KEYCODE_VOLUME_UP && k != KeyEvent.KEYCODE_VOLUME_DOWN && k != KeyEvent.KEYCODE_VOLUME_MUTE) {
             // Kiri dan kanan mengganti suasana; tombol lain membangunkan.
             if (k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_DPAD_RIGHT) {
-                if (down) { calm.setStyle((calm.style() + 1) % Calm.STYLES); store.setCalmStyle(calm.style()); }
+                if (down && e.getRepeatCount() == 0) { calm.setStyle(Math.floorMod(calm.style() + (k == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : 1), Calm.STYLES)); store.setCalmStyle(calm.style()); }
             } else if (!down) closeCalm();
             return true;
         }

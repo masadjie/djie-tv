@@ -36,8 +36,13 @@ final class Diorama {
     private final float[] eye = new float[3], top = new float[3], mid = new float[3], low = new float[3];
     private int period = Sky.MALAM, gloom;
 
-    Diorama(boolean full) {
-        this.full = full;
+    /** Lensa mode cozy: pemandangan lebar di kanan, ruang kosong untuk jam di kiri. */
+    private final boolean wide;
+
+    Diorama(boolean full) { this(full, false); }
+
+    Diorama(boolean full, boolean wide) {
+        this.full = full; this.wide = wide;
         Random r = new Random(17);
         for (int i = 0; i < star.length; i++) star[i] = r.nextFloat();
         for (int i = 0; i < fly.length; i++) fly[i] = r.nextFloat();
@@ -493,7 +498,7 @@ final class Diorama {
                 + "vec2 d=(q-sun.xy)*vec2(asp,1.);float r=length(d);o+=vec3(1.,.8,.55)*sun.w*exp(-r*2.6);"
                 + "float disc=smoothstep(sun.z+.005,sun.z-.005,r);float cut=smoothstep(sun.z*.86-.005,sun.z*.86+.005,length(d-vec2(sun.z*.45,sun.z*.2)));"
                 + "o=mix(o,vec3(1.,.96,.86),disc*mix(1.,cut,cres));o+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/160.;gl_FragColor=vec4(o,1.);}", "p");
-        fov = full ? 40 : 30;
+        fov = full ? 40 : wide ? 34 : 30;
         Matrix.perspectiveM(proj, 0, fov, w / (float) h, full ? 2 : 5, 90);
         scale = h / (float) (2 * Math.tan(Math.toRadians(fov / 2)));
         GLES20.glViewport(0, 0, w, h);
@@ -546,6 +551,10 @@ final class Diorama {
             float e = 1 - (float) Math.exp(-t / 3.6f), a = (float) Math.toRadians(-64 * (1 - e) + 23 * Math.sin(t * .15f) * e), r = 24 - 8.2f * e + .7f * (float) Math.sin(t * .21f) * e;
             eye[0] = r * (float) Math.sin(a); eye[1] = 1.1f + 1.5f * e + .7f * (float) Math.sin(t * .17f) * e; eye[2] = r * (float) Math.cos(a);
             Matrix.setLookAtM(view, 0, eye[0], eye[1], eye[2], 0, 3.75f, 0, 0, 1, 0);
+        } else if (wide) {
+            float a = (float) Math.toRadians(11 * Math.sin(t * .07f)), x = -4.3f;
+            eye[0] = 23 * (float) Math.sin(a) + x * (float) Math.cos(a); eye[1] = 3 + .4f * (float) Math.sin(t * .09f); eye[2] = 23 * (float) Math.cos(a) - x * (float) Math.sin(a);
+            Matrix.setLookAtM(view, 0, eye[0], eye[1], eye[2], x * (float) Math.cos(a), 3.3f, -x * (float) Math.sin(a), 0, 1, 0);
         } else {
             // Masjid berdiri di halaman; bagian bawah layar disisakan untuk deretan jam shalat.
             float a = (float) Math.toRadians(20 * Math.sin(t * .16f));

@@ -56,7 +56,7 @@ final class Web {
         shown = signing = false;
         since = android.os.SystemClock.uptimeMillis();
         v.setBackgroundColor(Color.BLACK);
-        // Remote tetap milik Serambi TV: halaman tidak pernah menerima tombol.
+        // Remote tetap milik Djie TV Online: halaman tidak pernah menerima tombol.
         v.setFocusable(false);
         v.setFocusableInTouchMode(false);
         v.setDescendantFocusability(FrameLayout.FOCUS_BLOCK_DESCENDANTS);

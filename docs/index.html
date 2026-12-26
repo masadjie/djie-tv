@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Serambi: layar rumah untuk Android TV</title>
-<meta name="description" content="Launcher Android TV dengan pemandangan 3D, hitung mundur jam shalat, mode anak, dan 98 saluran TV online.">
-<meta property="og:title" content="Serambi: layar rumah untuk Android TV">
+<title>Djie TV: launcher untuk TV Android, unduh APK gratis</title>
+<meta name="description" content="Aplikasi launcher (layar utama) untuk TV Android dengan pemandangan 3D, jam shalat, mode anak, mode cozy, dan 98 saluran TV online. APK gratis, langsung unduh di sini.">
+<meta property="og:title" content="Djie TV: launcher untuk TV Android">
 <meta property="og:description" content="Pemandangan 3D yang ikut waktu dan cuaca, jam shalat, mode anak, dan TV online.">
-<meta property="og:image" content="https://masadjie.github.io/serambi/rumah.jpg">
+<meta property="og:image" content="https://masadjie.github.io/djie-tv/rumah.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -18,10 +18,11 @@ a{color:var(--lampu)}a:focus-visible,button:focus-visible,summary:focus-visible{
 .isi{width:min(1080px,100% - 40px);margin:0 auto}
 header{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-start;overflow:hidden}
 header video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-header:after{content:"";position:absolute;inset:0;background:linear-gradient(#1c1138a6,#1c113800 45%,#15102b00 74%,var(--malam))}
+header:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#15102bd9,#15102b8c 34%,#15102b00 62%),linear-gradient(#1c1138a6,#1c113800 45%,#15102b00 74%,var(--malam))}
 header .isi{position:relative;z-index:1;padding-top:clamp(36px,7vh,84px)}
 h1{font-size:clamp(56px,10vw,120px);line-height:.98;letter-spacing:-.045em;font-weight:700}
 .judul{font-size:clamp(19px,2.3vw,25px);max-width:24em;margin:14px 0 26px;line-height:1.45}
+.kecil{font-size:15px;margin-top:6px}
 .tombol{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:30px;font-weight:700;text-decoration:none;margin:0 10px 10px 0;background:#fff;color:#1c1433}
 .tombol.kaca{background:#ffffff26;color:#fff;border:1px solid #ffffff4d;backdrop-filter:blur(14px)}
 section{padding:clamp(56px,9vw,104px) 0}h2{font-size:clamp(30px,4.6vw,50px);line-height:1.1;letter-spacing:-.03em;margin-bottom:18px;text-wrap:balance}
@@ -36,7 +37,7 @@ ol>li:before{content:counter(l);font-size:38px;line-height:1;font-weight:700;col
 pre{background:#0e0a1f;border-radius:16px;padding:16px 18px;margin:12px 0;overflow-x:auto;font:500 14.5px/1.7 ui-monospace,Menlo,Consolas,monospace;color:#fff}
 details{border-top:1px solid var(--garis);padding:18px 0}summary{cursor:pointer;font-weight:700;font-size:18px}details p,details pre,details ul{margin-top:12px}ul{padding-left:20px}
 footer{padding:44px 0 64px;border-top:1px solid var(--garis);font-size:15px;color:var(--redup)}footer p{margin-bottom:10px;max-width:80ch}
-@media(max-width:820px){.suasana{grid-template-columns:1fr 1fr}.dua{grid-template-columns:1fr}.dua video{max-width:360px;margin:0 auto}ol>li{grid-template-columns:44px minmax(0,1fr)}}
+@media(max-width:820px){header:after{background:linear-gradient(#15102be0,#15102ba6 48%,#15102b00 70%,var(--malam))}.suasana{grid-template-columns:1fr 1fr}.dua{grid-template-columns:1fr}.dua video{max-width:360px;margin:0 auto}ol>li{grid-template-columns:44px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -44,10 +45,11 @@ footer{padding:44px 0 64px;border-top:1px solid var(--garis);font-size:15px;colo
 <header>
   <video id="rumah" src="rumah.mp4" poster="rumah.jpg" muted loop playsinline autoplay aria-hidden="true"></video>
   <div class="isi">
-    <h1>Serambi</h1>
-    <p class="judul">Layar rumah yang teduh untuk Android TV, lengkap dengan TV online di dalamnya.</p>
-    <a class="tombol" href="#pasang">Pasang di TV</a>
+    <h1>Djie TV</h1>
+    <p class="judul"><b>Launcher untuk TV Android.</b> Aplikasi ini mengganti layar utama TV-mu dengan tampilan 3D yang hangat, lengkap dengan TV online.</p>
+    <a class="tombol" href="https://github.com/masadjie/djie-tv/releases/latest/download/djie-tv.apk">Unduh APK Djie TV</a>
     <a class="tombol kaca" href="#video">Lihat videonya</a>
+    <p class="kecil">Gratis. Untuk TV dengan Android 9 ke atas. <a href="#pasang">Cara memasang</a></p>
   </div>
 </header>
 
@@ -63,46 +65,58 @@ footer{padding:44px 0 64px;border-top:1px solid var(--garis);font-size:15px;colo
   </div>
 </div></section>
 
+<section style="padding-top:0"><div class="isi">
+  <h2>Mode cozy, pilih suasananya</h2>
+  <p class="redup">Jam, cuaca, dan waktu shalat tetap terlihat. Tekan kiri atau kanan di remote untuk ganti suasana.</p>
+  <div class="suasana cozy">
+    <figure><img src="cozy-kabin.jpg" alt="Kabin kaca di malam hari" loading="lazy"><figcaption>Kabin malam</figcaption></figure>
+    <figure><img src="cozy-api.jpg" alt="Tenda dan api unggun" loading="lazy"><figcaption>Api unggun</figcaption></figure>
+    <figure><img src="cozy-danau.jpg" alt="Perahu layar saat senja" loading="lazy"><figcaption>Danau senja</figcaption></figure>
+    <figure><img src="cozy-suar.jpg" alt="Mercusuar menyala" loading="lazy"><figcaption>Mercusuar</figcaption></figure>
+  </div>
+</div></section>
+
 <section id="video"><div class="isi dua">
   <div>
     <h2>Semua yang dicari di TV, dalam satu layar</h2>
     <div class="fitur">
       <div><h3>Jam shalat dan pengingat adzan</h3><p class="redup">Hitung mundur ke waktu berikutnya untuk kota mana pun. Suara bawaannya nada lembut.</p></div>
       <div><h3>Tontonan dan aplikasi</h3><p class="redup">Rekomendasi dari aplikasi yang sudah ada di TV tampil bersama aplikasinya.</p></div>
-      <div><h3>Serambi TV</h3><p class="redup">98 saluran nasional, daerah, islami, anak, dan mancanegara. Pilih dari daftar, ketik nomornya, atau ganti dengan tombol atas dan bawah.</p></div>
+      <div><h3>Djie TV Online</h3><p class="redup">98 saluran nasional, daerah, islami, anak, dan mancanegara. Yang sedang siaran juga muncul di layar utama. Pilih dari daftar, ketik nomornya, atau ganti dengan tombol atas dan bawah.</p></div>
+      <div><h3>Mode cozy dengan 8 suasana</h3><p class="redup">Saat TV didiamkan, layarnya berubah jadi kabin malam, api unggun, danau senja, dan lainnya. Pilih yang paling kamu suka.</p></div>
       <div><h3>Mode anak</h3><p class="redup">Orang tua memilih aplikasi dan film yang boleh dibuka, lalu menguncinya dengan PIN.</p></div>
-      <div><h3>Pembaruan langsung dari TV</h3><p class="redup">Serambi memberi tahu bila ada versi baru. Kamu yang memutuskan kapan memasangnya.</p></div>
+      <div><h3>Pembaruan langsung dari TV</h3><p class="redup">Djie TV memberi tahu bila ada versi baru. Kamu yang memutuskan kapan memasangnya.</p></div>
     </div>
   </div>
-  <video src="serambi-video.mp4" poster="video.jpg" controls playsinline preload="none"></video>
+  <video src="djie-tv.mp4" poster="video.jpg" controls playsinline preload="none"></video>
 </div></section>
 
 <section class="pasang" id="pasang"><div class="isi">
   <h2>Cara memasang</h2>
-  <p class="redup">Butuh TV dengan Android 9 ke atas dan satu laptop di Wi-Fi yang sama. Ini versi beta dan baru dicoba di satu TV TCL.</p>
+  <p class="redup">Untuk TV dengan Android 9 ke atas. Ini versi beta dan baru dicoba di satu TV TCL.</p>
   <ol>
-    <li><div><h3>Unduh aplikasinya</h3><p>Kamu boleh memasang keduanya atau salah satu saja.</p><p style="margin-top:14px">
-      <a class="tombol" href="https://github.com/masadjie/serambi/releases/latest/download/serambi.apk">Unduh Serambi</a>
-      <a class="tombol kaca" href="https://github.com/masadjie/serambi/releases/latest/download/serambi-tv.apk">Unduh Serambi TV</a></p></div></li>
-    <li><div><h3>Nyalakan debugging di TV</h3><p>Buka Setelan, Sistem, Tentang, lalu tekan "Build" tujuh kali. Kembali ke Sistem, buka Opsi developer, dan nyalakan Debugging USB serta debugging jaringan. Alamat IP TV ada di Setelan, Jaringan.</p></div></li>
-    <li><div><h3>Pasang dari laptop</h3><p>Pasang <a href="https://developer.android.com/tools/releases/platform-tools">Android Platform-Tools</a>, lalu buka terminal di folder unduhan. Ganti IP_TV dengan alamat TV-mu, dan pilih Izinkan saat TV bertanya.</p>
+    <li><div><h3>Unduh APK-nya</h3><p>Djie TV adalah launcher-nya. Djie TV Online berisi saluran TV, dan boleh dipasang belakangan.</p><p style="margin-top:14px">
+      <a class="tombol" href="https://github.com/masadjie/djie-tv/releases/latest/download/djie-tv.apk">Unduh APK Djie TV</a>
+      <a class="tombol kaca" href="https://github.com/masadjie/djie-tv/releases/latest/download/djie-tv-online.apk">Unduh APK Djie TV Online</a></p></div></li>
+    <li><div><h3>Pindahkan ke TV dan pasang</h3><p>Salin kedua APK ke flashdisk, colokkan ke TV, lalu buka dari aplikasi pengelola berkas di TV. Saat TV bertanya, izinkan pemasangan dari sumber itu dan pilih Pasang. Nama menunya bisa berbeda di tiap merek.</p>
+    <details><summary>Pakai laptop lewat Wi-Fi</summary><p>Di TV, buka Setelan, Sistem, Tentang, lalu tekan "Build" tujuh kali. Kembali ke Sistem, buka Opsi developer, dan nyalakan Debugging USB serta debugging jaringan. Alamat IP TV ada di Setelan, Jaringan.</p><p>Di laptop, pasang <a href="https://developer.android.com/tools/releases/platform-tools">Android Platform-Tools</a>, lalu buka terminal di folder unduhan. Ganti IP_TV dengan alamat TV-mu, dan pilih Izinkan saat TV bertanya.</p>
 <pre>adb connect IP_TV:5555
-adb install serambi.apk
-adb install serambi-tv.apk</pre>
-      <p>Di Mac atau Linux, skrip <a href="https://github.com/masadjie/serambi/blob/main/pasang.sh">pasang.sh</a> mengerjakan semuanya dengan satu perintah:</p>
-<pre>./pasang.sh IP_TV --utama</pre></div></li>
-    <li><div><h3>Jadikan layar utama</h3><p>Tekan tombol Home, lalu pilih Serambi. Setelah selesai, matikan lagi debugging jaringan supaya perangkat lain di Wi-Fi tidak bisa menyambung.</p></div></li>
+adb install djie-tv.apk
+adb install djie-tv-online.apk</pre>
+      <p>Di Mac atau Linux, skrip <a href="https://github.com/masadjie/djie-tv/blob/main/pasang.sh">pasang.sh</a> mengerjakan semuanya dengan satu perintah:</p>
+<pre>./pasang.sh IP_TV --utama</pre><p>Setelah selesai, matikan lagi debugging jaringan supaya perangkat lain di Wi-Fi tidak bisa menyambung.</p></details></div></li>
+    <li><div><h3>Jadikan layar utama</h3><p>Tekan tombol Home, lalu pilih Djie TV.</p></div></li>
   </ol>
-  <details><summary>Tombol Home tetap membuka layar Google TV</summary><p>Sebagian Google TV selalu kembali ke layar bawaannya. Skrip <a href="https://github.com/masadjie/serambi/blob/main/jadikan-utama.sh">jadikan-utama.sh</a> menonaktifkan layar bawaan itu tanpa menghapusnya. Untuk mengembalikannya, jalankan <a href="https://github.com/masadjie/serambi/blob/main/launcher-tv/kembalikan-launcher-google.sh">kembalikan-launcher-google.sh</a>. Simpan skrip pengembali itu sebelum mulai.</p></details>
-  <details><summary>Lupa PIN mode anak</summary><p>Jalankan <a href="https://github.com/masadjie/serambi/blob/main/launcher-tv/lupa-pin-anak.sh">lupa-pin-anak.sh</a> dari laptop yang sudah diizinkan TV.</p></details>
-  <details><summary>Ada saluran yang tidak bisa diputar</summary><ul><li>Sebagian stasiun hanya siaran di jam tertentu.</li><li>RCTI, GTV, MNCTV, dan iNews bisa meminta masuk akun RCTI+. Halaman masuknya terbuka di dalam Serambi TV.</li><li>SCTV, Indosiar, ANTV, Moji, MDTV, dan Mentari TV tidak tersedia karena siaran online resminya memerlukan akun Vidio. Tonton gratis lewat antena digital.</li></ul></details>
+  <details><summary>Tombol Home tetap membuka layar Google TV</summary><p>Sebagian Google TV selalu kembali ke layar bawaannya. Skrip <a href="https://github.com/masadjie/djie-tv/blob/main/jadikan-utama.sh">jadikan-utama.sh</a> menonaktifkan layar bawaan itu tanpa menghapusnya. Untuk mengembalikannya, jalankan <a href="https://github.com/masadjie/djie-tv/blob/main/launcher-tv/kembalikan-launcher-google.sh">kembalikan-launcher-google.sh</a>. Simpan skrip pengembali itu sebelum mulai.</p></details>
+  <details><summary>Lupa PIN mode anak</summary><p>Jalankan <a href="https://github.com/masadjie/djie-tv/blob/main/launcher-tv/lupa-pin-anak.sh">lupa-pin-anak.sh</a> dari laptop yang sudah diizinkan TV.</p></details>
+  <details><summary>Ada saluran yang tidak bisa diputar</summary><ul><li>Sebagian stasiun hanya siaran di jam tertentu.</li><li>RCTI, GTV, MNCTV, dan iNews bisa meminta masuk akun RCTI+. Halaman masuknya terbuka di dalam Djie TV Online.</li><li>SCTV, Indosiar, ANTV, Moji, MDTV, dan Mentari TV tidak tersedia karena siaran online resminya memerlukan akun Vidio. Tonton gratis lewat antena digital.</li></ul></details>
 </div></section>
 </main>
 
 <footer><div class="isi">
-  <p>Serambi tidak menyimpan atau menyiarkan ulang acara apa pun. Siaran diputar dari alamat atau pemutar milik stasiun, dan nama serta logo stasiun adalah milik masing-masing. Serambi tidak berafiliasi dengan mereka. Stasiun yang ingin salurannya dihapus bisa membuka <a href="https://github.com/masadjie/serambi/issues">laporan di GitHub</a>.</p>
-  <p>Tidak ada iklan dan pelacak dari Serambi. Data cuaca dari <a href="https://open-meteo.com/">Open-Meteo.com</a>.</p>
-  <p><a href="https://github.com/masadjie/serambi">Kode sumber</a></p>
+  <p>Djie TV tidak menyimpan atau menyiarkan ulang acara apa pun. Siaran diputar dari alamat atau pemutar milik stasiun, dan nama serta logo stasiun adalah milik masing-masing. Djie TV tidak berafiliasi dengan mereka. Stasiun yang ingin salurannya dihapus bisa membuka <a href="https://github.com/masadjie/djie-tv/issues">laporan di GitHub</a>.</p>
+  <p>Tidak ada iklan dan pelacak dari Djie TV. Data cuaca dari <a href="https://open-meteo.com/">Open-Meteo.com</a>.</p>
+  <p><a href="https://github.com/masadjie/djie-tv">Kode sumber</a></p>
 </div></footer>
 <script>if(matchMedia('(prefers-reduced-motion:reduce)').matches){const v=document.getElementById('rumah');v.removeAttribute('autoplay');v.pause()}</script>
 </body>

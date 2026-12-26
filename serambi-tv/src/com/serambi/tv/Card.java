@@ -32,7 +32,7 @@ final class Card extends View {
     private boolean playing, liked;
     private static final LruCache<String, Bitmap> LOGOS = new LruCache<String, Bitmap>(9 << 20) { @Override protected int sizeOf(String k, Bitmap b) { return b.getByteCount(); } };
     /** Logo berhuruf putih perlu ubin gelap. */
-    private static final Set<String> DARK = new HashSet<>(Arrays.asList("l_garuda_tv", "l_abc_australia", "l_the_indonesia_channel", "l_jogja_tv"));
+    static final Set<String> DARK = new HashSet<>(Arrays.asList("l_garuda_tv", "l_abc_australia", "l_the_indonesia_channel", "l_jogja_tv"));
 
     private static Bitmap logo(Context c, String n) {
         Bitmap b = LOGOS.get(n);
@@ -65,7 +65,7 @@ final class Card extends View {
         invalidate();
     }
 
-    private static int shade(int c, float k) { return 0xFF000000 | (int) ((c >> 16 & 255) * k) << 16 | (int) ((c >> 8 & 255) * k) << 8 | (int) ((c & 255) * k); }
+    static int shade(int c, float k) { return 0xFF000000 | (int) ((c >> 16 & 255) * k) << 16 | (int) ((c >> 8 & 255) * k) << 8 | (int) ((c & 255) * k); }
 
     @Override protected void onSizeChanged(int w, int h, int ow, int oh) {
         clip.reset();

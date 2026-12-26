@@ -14,6 +14,7 @@ import android.view.TextureView;
 /** Panggung 3D: menjalankan gambar masjid di jalur sendiri supaya menu tetap lancar. */
 final class Stage extends TextureView implements TextureView.SurfaceTextureListener {
     private final boolean full;
+    private boolean wide;
     private final java.util.function.Consumer<Boolean> ready;
     private Loop loop;
     private volatile boolean awake;
@@ -33,6 +34,9 @@ final class Stage extends TextureView implements TextureView.SurfaceTextureListe
         setSurfaceTextureListener(this);
     }
 
+    /** Dipakai mode cozy: satu layar penuh, tetapi hanya menggambar saat diminta. */
+    Stage wide() { wide = true; return this; }
+
     void setMood(int view, int weather, int period, int gloom) { mood = view * 1000 + weather * 100 + period * 10 + gloom; }
 
     /** Panggung kecil di panel hanya menggambar saat diminta, seirama dengan gerakan lain. */
@@ -49,7 +53,7 @@ final class Stage extends TextureView implements TextureView.SurfaceTextureListe
 
     @Override public void onSurfaceTextureAvailable(SurfaceTexture s, int w, int h) {
         // Layar adzan penuh digambar tiga perempat ukuran; panel kecil digambar utuh supaya tajam.
-        if (full) { w = w * 3 / 4; h = h * 3 / 4; }
+        if (full || wide) { w = w * 3 / 4; h = h * 3 / 4; }
         s.setDefaultBufferSize(w, h);
         loop = new Loop(s, w, h); loop.start();
     }
@@ -90,7 +94,7 @@ final class Stage extends TextureView implements TextureView.SurfaceTextureListe
         private boolean play(boolean told) {
             try {
                 open();
-                Diorama m = new Diorama(full);
+                Diorama m = new Diorama(full, wide);
                 m.init(w, h);
                 long next = SystemClock.uptimeMillis(), last = next;
                 float t = 0;

@@ -47,6 +47,30 @@ final class Previews {
         return out;
     }
 
+    static final Uri LIVE = Uri.parse("content://com.serambi.tv.saluran");
+
+    /** Saluran Djie TV Online yang sedang siaran; kosong bila aplikasinya tidak terpasang. */
+    static List<Film> live(Context c) {
+        List<Film> out = new ArrayList<>();
+        try (Cursor q = c.getContentResolver().query(LIVE, null, null, null, null)) {
+            while (q != null && q.moveToNext()) {
+                Film f = new Film();
+                f.live = true;
+                f.title = text(q, "nama");
+                f.summary = text(q, "ket");
+                f.genre = text(q, "kategori");
+                f.kid = number(q, "anak") == 1;
+                f.image = text(q, "gambar");
+                f.ratio = 16 / 9f;
+                f.pkg = LIVE.getAuthority().replace(".saluran", "");
+                f.app = label(c, f.pkg);
+                f.intent = text(q, "tujuan");
+                out.add(f);
+            }
+        } catch (RuntimeException ignored) { }
+        return out;
+    }
+
     private static void add(Context c, Shelf s, Cursor q) {
         Film f = new Film();
         f.title = text(q, "title");

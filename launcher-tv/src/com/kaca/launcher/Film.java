@@ -9,6 +9,8 @@ final class Film {
     /** Alamat sampul. Untuk daftar terpopuler berupa awalan yang tinggal ditambah ukuran. */
     String image;
     boolean chart;
+    /** Saluran Djie TV Online; kid berarti saluran anak. */
+    boolean live, kid;
     /** Lebar dibagi tinggi sampul. */
     float ratio = 2 / 3f;
     /** Hanya untuk titipan aplikasi. */
@@ -34,9 +36,10 @@ final class Film {
     }
 
     String small() { return chart ? image + "240x360bb.jpg" : image; }
-    String large() { return chart ? image + "600x900bb.jpg" : image; }
+    String large() { return chart ? image + "600x900bb.jpg" : live ? image + "?besar" : image; }
 
     String genreName() {
+        if (live && !T.id()) return genre.equals("Nasional") ? "Indonesian TV" : genre.equals("Anak") ? "Kids channel" : genre.equals("Islami") ? "Islamic channel" : "World TV";
         if (!T.id()) return genre;
         switch (genre) {
             case "Action & Adventure": return "Aksi & Petualangan";
@@ -44,6 +47,10 @@ final class Film {
             case "Sci-Fi & Fantasy": return "Fiksi Ilmiah & Fantasi";
             case "Comedy": return "Komedi";
             case "Romance": return "Romantis";
+            case "Nasional": return "TV nasional";
+            case "Anak": return "Saluran anak";
+            case "Dunia": return "TV dunia";
+            case "Islami": return "Saluran Islami";
             case "Documentary": return "Dokumenter";
             default: return genre;
         }

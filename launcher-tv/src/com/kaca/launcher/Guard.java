@@ -17,7 +17,7 @@ import android.os.Process;
 import java.util.Arrays;
 import java.util.List;
 
-/** Penjaga mode anak: aplikasi di luar daftar yang dibuka lewat tombol remote langsung ditutup lagi oleh Serambi. */
+/** Penjaga mode anak: aplikasi di luar daftar yang dibuka lewat tombol remote langsung ditutup lagi oleh Djie TV. */
 public final class Guard extends Service {
     /** Bagian sistem yang dipakai aplikasi lain, misalnya dialog izin. */
     private static final List<String> SYSTEM = Arrays.asList("android", "com.android.systemui", "com.google.android.gms", "com.google.android.permissioncontroller", "com.android.permissioncontroller");

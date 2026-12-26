@@ -33,7 +33,7 @@ import org.json.JSONObject;
  * unduhan dimulai setelah dipilih, dan Android tetap bertanya sebelum memasang.
  */
 final class Update {
-    private static final String HOME = "https://github.com/masadjie/serambi/releases/";
+    private static final String HOME = "https://github.com/masadjie/djie-tv/releases/";
     private static final long EVERY = 6 * 3600_000L, QUIET = 24 * 3600_000L;
     private static final Handler UI = new Handler(Looper.getMainLooper());
 

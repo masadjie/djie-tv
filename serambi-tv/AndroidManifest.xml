@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.serambi.tv"
-    android:versionCode="5"
-    android:versionName="0.5">
+    android:versionCode="6"
+    android:versionName="0.6">
 
     <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="34" />
     <uses-feature android:name="android.software.leanback" android:required="false" />
@@ -33,6 +33,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Daftar saluran yang sedang siaran untuk Beranda Djie TV. Hanya nama dan logo, dan hanya bisa dibaca. -->
+        <provider android:name=".Lineup" android:authorities="com.serambi.tv.saluran" android:exported="true" />
         <receiver android:name=".Update$Result" android:exported="false" />
     </application>
 </manifest>

@@ -33,7 +33,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-/** Serambi TV: siaran memenuhi layar, panduan saluran dari kaca muncul di bawah. */
+/** Djie TV Online: siaran memenuhi layar, panduan saluran dari kaca muncul di bawah. */
 public final class Main extends Activity implements SurfaceHolder.Callback, Player.Listener {
     private static final long GUIDE = 15_000, BADGE = 4_500;
     private static final String KIDS = "Anak", FAV = "Favorit", LAST = "Terakhir", NEW = "Pembaruan";
@@ -56,7 +56,7 @@ public final class Main extends Activity implements SurfaceHolder.Callback, Play
     private final List<String> groups = new ArrayList<>();
     private String group;
     private Channel now;
-    /** Dibuka dari mode anak Serambi: hanya saluran anak. */
+    /** Dibuka dari mode anak Djie TV: hanya saluran anak. */
     private boolean kids, away;
     private boolean open, onCards = true, held;
 
@@ -75,11 +75,13 @@ public final class Main extends Activity implements SurfaceHolder.Callback, Play
         kids = getIntent().getBooleanExtra("anak", false);
         String last = store.getString("terakhir", "TVRI");
         for (Channel c : all) if (allowed(c) && (now == null || c.name.equals(last))) now = c;
+        Channel ask = asked(getIntent());
+        if (ask != null) now = ask;
         group = kids ? KIDS : now.group;
         player = new Player(this, this);
         build();
-        guide(true);
-        tuneIn();
+        guide(ask == null);
+        if (ask != null) watch(ask); else tuneIn();
     }
 
     private Player player;
@@ -93,7 +95,7 @@ public final class Main extends Activity implements SurfaceHolder.Callback, Play
         Update.check(this, false, l -> {
             if (isDestroyed() || kids) return;
             fresh = l.get(0);
-            Toast.makeText(this, t("Serambi TV ", "Serambi TV ") + fresh.version + t(" sudah tersedia. Buka Pembaruan di daftar saluran.", " is available. Open Update in the channel list."), Toast.LENGTH_LONG).show();
+            Toast.makeText(this, t("Djie TV Online ", "Djie TV Online ") + fresh.version + t(" sudah tersedia. Buka Pembaruan di daftar saluran.", " is available. Open Update in the channel list."), Toast.LENGTH_LONG).show();
             if (open && onCards) { fillGroups(); }
         }, getPackageName());
     }
@@ -108,14 +110,31 @@ public final class Main extends Activity implements SurfaceHolder.Callback, Play
                 ok -> { loading = false; if (!ok) sad.run(); else if (group.equals(NEW)) kind.setText(t("Setujui pemasangan di layar", "Approve the install on screen")); });
     }
 
+    /** Saluran yang dipilih dari Beranda Djie TV. */
+    private Channel asked(Intent i) {
+        String n = i.getStringExtra("saluran");
+        for (Channel c : all) if (c.name.equals(n) && allowed(c)) return c;
+        return null;
+    }
+
     private boolean allowed(Channel c) { return !kids || c.in(KIDS); }
 
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
         setIntent(i);
-        boolean on = i.getBooleanExtra("anak", false);
-        if (on == kids) return;
+        boolean on = i.getBooleanExtra("anak", false), same = on == kids;
         kids = on;
+        Channel ask = asked(i);
+        if (ask != null) {
+            away = false;
+            group = kids ? KIDS : ask.group;
+            if (web.signing()) web.stop();
+            guide(false);
+            if (ask == now && !Web.plays(now.url)) player.clear();
+            watch(ask);
+            return;
+        }
+        if (same) return;
         if (!allowed(now)) for (Channel c : all) if (allowed(c)) { now = c; tuneIn(); break; }
         group = kids ? KIDS : now.group;
         guide(true);
@@ -311,7 +330,7 @@ public final class Main extends Activity implements SurfaceHolder.Callback, Play
         paint();
         if (change) { fillCards(); Spring.from(cards, Spring.X, d(40), 0, .45f, .9f); }
         if (group.equals(NEW)) {
-            title.setText("Serambi TV " + fresh.version);
+            title.setText("Djie TV Online " + fresh.version);
             note.setText(fresh.news);
             kind.setText(t("OK untuk memperbarui", "OK to update"));
             kind.setBackground(new Glass(d(20), 0, 0xE6FF5A4F, 0xE6E0433A));
@@ -375,7 +394,7 @@ public final class Main extends Activity implements SurfaceHolder.Callback, Play
     }
 
     @Override public void opening() { wait.show(now, false); }
-    @Override public void locked() { android.util.Log.i("SerambiTV", "minta masuk " + now.name); wait.lock(now, kids); }
+    @Override public void locked() { android.util.Log.i("SerambiTV", "minta masuk " + now.name); Lineup.result(this, now, 24 * 3600_000L); wait.lock(now, kids); }
 
     private boolean typing() {
         android.view.WindowInsets i = root.getRootWindowInsets();
@@ -392,8 +411,8 @@ public final class Main extends Activity implements SurfaceHolder.Callback, Play
         web.signIn();
     }
 
-    @Override public void showing() { sheet.setVisibility(View.VISIBLE); android.util.Log.i("SerambiTV", "tampil " + now.name); wait.hide(); }
-    @Override public void failed() { android.util.Log.i("SerambiTV", "gagal " + now.name); wait.show(now, true); }
+    @Override public void showing() { sheet.setVisibility(View.VISIBLE); android.util.Log.i("SerambiTV", "tampil " + now.name); Lineup.result(this, now, 0); wait.hide(); }
+    @Override public void failed() { android.util.Log.i("SerambiTV", "gagal " + now.name); Lineup.result(this, now, 2 * 3600_000L); wait.show(now, true); }
 
     @Override public void size(int w, int h) {
         float k = Math.min(root.getWidth() / (float) w, root.getHeight() / (float) h);

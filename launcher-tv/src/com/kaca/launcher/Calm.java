@@ -18,14 +18,23 @@ import android.widget.TextView;
 import java.util.Date;
 
 /**
- * Mode cozy: jam besar, waktu shalat berikutnya, cuaca, dan satu lentera berayun.
- * Hanya lentera kecil yang digambar ulang; sisanya diam, supaya prosesor TV hampir menganggur.
+ * Mode cozy: jam besar, waktu shalat berikutnya, cuaca, dan suasana yang bisa dipilih.
+ * Lentera hanya menggambar ulang lampunya; pemandangan 3D digambar pelan supaya TV tetap ringan.
  */
 final class Calm extends FrameLayout {
-    static final int LANTERN = 0, DARK = 1, STYLES = 2;
+    static final int LANTERN = 0, DARK = 7, STYLES = 8;
+    static final String[] NAMES = {"Lentera", "Kabin malam", "Hujan di kabin", "Api unggun", "Danau senja", "Mercusuar", "Masjid malam", "Layar gelap"};
+    /** Pemandangan, cuaca, waktu, mendung. */
+    private static final int[][] VIEWS = {null, {Diorama.RUMAH, 0, Sky.MALAM, 0}, {Diorama.RUMAH, 3, Sky.MALAM, 2}, {Diorama.KEMAH, 0, Sky.MALAM, 0},
+            {Diorama.DANAU, 0, Sky.SENJA, 0}, {Diorama.PANTAI, 0, Sky.MALAM, 0}, {Diorama.MASJID, 0, Sky.MALAM, 0}, null};
+    private static final long BEAT = 70, NAMED = 3500;
     private final float u;
     private final ImageView back;
-    private final TextView clock, date, next;
+    private final TextView clock, date, next, name;
+    private final View shade;
+    private Stage stage;
+    private boolean live;
+    private final Runnable beat = this::beat, unname = () -> Spring.to(nameTag(), Spring.ALPHA, 0, .6f, 1);
     private final FrameLayout words;
     private final Lamp lamp;
     private int style, minute;
@@ -37,6 +46,9 @@ final class Calm extends FrameLayout {
         back = new ImageView(c);
         back.setScaleType(ImageView.ScaleType.FIT_XY);
         addView(back, new LayoutParams(-1, -1));
+        shade = new View(c);
+        shade.setBackground(new android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT, new int[]{0xB0000000, 0x59000000, 0x26000000}));
+        addView(shade, new LayoutParams(-1, -1));
         words = new FrameLayout(c);
         addView(words, new LayoutParams(-1, -1));
         clock = text(132, "sans-serif-thin", 190);
@@ -46,7 +58,26 @@ final class Calm extends FrameLayout {
         LayoutParams p = new LayoutParams(Math.round(150 * u), Math.round(250 * u), Gravity.TOP | Gravity.RIGHT);
         p.rightMargin = Math.round(70 * u);
         addView(lamp, p);
+        name = new TextView(c);
+        name.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, 14 * u);
+        name.setTextColor(0xE6FFFFFF);
+        name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        name.setPadding(Math.round(20 * u), Math.round(9 * u), Math.round(20 * u), Math.round(9 * u));
+        name.setBackground(new Glass(20 * u, Math.max(1, u), 0x66343A48, 0x59202430));
+        LayoutParams n = new LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.RIGHT);
+        n.rightMargin = Math.round(48 * u);
+        n.bottomMargin = Math.round(30 * u);
+        addView(name, n);
         setStyle(style);
+    }
+
+    private View nameTag() { return name; }
+
+    private void beat() {
+        removeCallbacks(beat);
+        if (!live || stage == null) return;
+        stage.beat();
+        postDelayed(beat, BEAT);
     }
 
     private TextView text(float size, String font, float y) {
@@ -66,11 +97,31 @@ final class Calm extends FrameLayout {
     void setStyle(int s) {
         style = s;
         boolean on = s == LANTERN;
+        int[] m = VIEWS[s];
+        live = m != null;
+        if (live) {
+            if (stage == null) {
+                stage = new Stage(getContext(), false, 0, null).wide();
+                addView(stage, 0, new LayoutParams(-1, -1));
+            }
+            stage.setMood(m[0], m[1], m[2], m[3]);
+        }
+        if (stage != null) { stage.setVisibility(live ? VISIBLE : INVISIBLE); stage.setAwake(live); }
+        shade.setVisibility(live ? VISIBLE : GONE);
+        beat();
+        place(clock, live ? 92 : 132, live ? 346 : 190);
+        place(date, 18, live ? 326 : 168);
+        place(next, 18, live ? 452 : 344);
+        name.setText(T.s(NAMES[s]) + "   ·   " + T.s("kiri dan kanan untuk ganti suasana"));
+        name.animate().cancel();
+        Spring.to(name, Spring.ALPHA, 1, .3f, 1);
+        removeCallbacks(unname);
+        postDelayed(unname, NAMED);
         back.setVisibility(on ? VISIBLE : GONE);
         lamp.setVisibility(on ? VISIBLE : GONE);
-        clock.setTextColor(on ? 0xFFFFE9CC : 0xFF8F8474);
-        date.setTextColor(on ? 0xB3FFE0B8 : 0xFF655C50);
-        next.setTextColor(on ? 0xB3FFE0B8 : 0xFF655C50);
+        clock.setTextColor(live ? 0xF2FFF6E8 : on ? 0xFFFFE9CC : 0xFF8F8474);
+        date.setTextColor(live ? 0xD9FFF0DC : on ? 0xB3FFE0B8 : 0xFF655C50);
+        next.setTextColor(live ? 0xD9FFF0DC : on ? 0xB3FFE0B8 : 0xFF655C50);
         lamp.setAwake(on);
     }
 
@@ -106,7 +157,23 @@ final class Calm extends FrameLayout {
         words.setTranslationY(10 * u * (float) Math.cos(minute * .9));
     }
 
-    void stop() { lamp.setAwake(false); }
+    /** Di atas pemandangan 3D tulisan rapat ke kiri bawah; di suasana lain di tengah. */
+    private void place(TextView v, float size, float y) {
+        v.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size * u);
+        v.setGravity(live ? Gravity.LEFT : Gravity.CENTER_HORIZONTAL);
+        LayoutParams p = (LayoutParams) v.getLayoutParams();
+        p.leftMargin = live ? Math.round(60 * u) : 0;
+        p.topMargin = Math.round(y * u);
+        v.setLayoutParams(p);
+    }
+
+    void stop() {
+        lamp.setAwake(false);
+        live = false;
+        removeCallbacks(beat);
+        removeCallbacks(unname);
+        if (stage != null) stage.setAwake(false);
+    }
 
     /** Lentera kecil, sepuluh gambar per detik. */
     private final class Lamp extends View {
