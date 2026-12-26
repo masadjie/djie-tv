@@ -9,6 +9,7 @@
 [![Rilis](https://img.shields.io/github/v/release/masadjie/djie-tv?style=flat-square&label=rilis&color=E0784A)](https://github.com/masadjie/djie-tv/releases/latest)
 ![Android 9 ke atas](https://img.shields.io/badge/Android_TV-9_ke_atas-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-tanpa_pustaka_tambahan-1B2A3F?style=flat-square)
+[![Lisensi MIT](https://img.shields.io/badge/lisensi-MIT-7A4BC0?style=flat-square)](LICENSE)
 
 [![Unduh APK Djie TV](https://img.shields.io/badge/Unduh_APK-Djie_TV-E0784A?style=for-the-badge&logo=android&logoColor=white)](https://github.com/masadjie/djie-tv/releases/latest/download/djie-tv.apk)
 [![Unduh APK Djie TV Online](https://img.shields.io/badge/Unduh_APK-Djie_TV_Online-7A4BC0?style=for-the-badge&logo=android&logoColor=white)](https://github.com/masadjie/djie-tv/releases/latest/download/djie-tv-online.apk)
@@ -118,6 +119,11 @@ Untuk pembaruan, aplikasi membaca `versi.json` di rilis terbaru, paling sering t
 - Djie TV Online memutar siaran dari alamat atau pemutar milik stasiun, dan tidak menyiarkan ulang apa pun. Saluran yang mewajibkan akun tetap mewajibkannya.
 - Nama dan logo stasiun adalah milik masing-masing. Proyek ini tidak berafiliasi dengan mereka. Pemilik stasiun bisa meminta penghapusan lewat [Issues](https://github.com/masadjie/djie-tv/issues).
 - Cuaca dan pencarian kota: [Open-Meteo.com](https://open-meteo.com/), gratis untuk penggunaan nonkomersial. Daftar film populer: Apple RSS.
-- Kode ini belum memakai lisensi sumber terbuka, jadi hak ciptanya tetap pada pembuatnya.
+
+## Lisensi
+
+[MIT](LICENSE). Kamu boleh memakai, mengubah, dan membagikan kodenya, asalkan teks lisensinya tetap disertakan.
+
+Lisensi ini tidak mencakup nama dan logo stasiun TV di `serambi-tv/res/drawable-nodpi/`, siaran yang diputar, serta video promosi `docs/djie-tv.mp4`.
 
 <div align="center"><br /><sub>Dibuat di Aceh Tamiang oleh <a href="https://github.com/masadjie">@masadjie</a></sub></div>
