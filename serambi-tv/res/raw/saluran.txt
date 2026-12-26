@@ -1,0 +1,101 @@
+# kategori|nama|keterangan|warna|alamat
+# Satu saluran boleh masuk lebih dari satu kategori, dipisah koma.
+# Alamat: https = siaran di server stasiunnya; youtube:kanal dan web:halaman = pemutar resmi stasiunnya. Semuanya tampil di dalam aplikasi.
+Nasional|TVRI|Televisi Republik Indonesia|1E5BD8|https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8
+Nasional|RCTI|Sinetron, olahraga, dan hiburan|2454C6|web:https://www.rctiplus.com/tv/rcti
+Nasional|Trans TV|Film dan hiburan keluarga|1F7FD1|web:https://20.detik.com/watch/livestreaming-transtv?smartautoplay=true
+Nasional|Trans7|Komedi, kuliner, dan petualangan|2B57B8|web:https://20.detik.com/watch/livestreaming-trans7?smartautoplay=true
+Nasional|MNCTV|Drama, dangdut, dan animasi|D8741F|web:https://www.rctiplus.com/tv/mnctv
+Nasional|GTV|Hiburan muda dan film|C22A6A|web:https://www.rctiplus.com/tv/gtv
+Nasional|tvOne|Berita dan olahraga|C21F2C|youtube:UCER4rvDnRBPr_ncYW4UCZjg
+Nasional|Metro TV|Berita dan bincang nasional|0E3F8C|youtube:UCzl0OrB3-ehunyotIQvK77A
+Nasional|Kompas TV|Berita independen|1C4E9E|web:https://www.kompas.tv/live
+Nasional|iNews|Berita dan olahraga|1F6FB8|web:https://www.rctiplus.com/tv/inews
+Nasional,Anak|RTV|Tontonan anak dan keluarga|E07A1F|web:https://www.rtv.co.id/live
+Nasional|BTV|Berita dan hiburan|B3262E|https://lnd0t3b922.tenbytecdn.com/ta-sg1/90369cf5-6ac2-411d-b3d0-15fae10a2e2c/master.m3u8
+Nasional|Magna Channel|Film dan serial pilihan|3A2A8C|https://edge.medcom.id/live-edge/smil:magna.smil/playlist.m3u8
+Nasional|Nusantara TV|Kabar Nusantara|B8321F|https://nusantaratv.siar.us/nusantaratv/live/playlist.m3u8
+Nasional|CNN Indonesia|Berita 24 jam|B3161F|youtube:UCKII0Ml9S5wneKbHswmUrIQ
+Nasional|CNBC Indonesia|Bisnis dan ekonomi|1C5FA8|web:https://www.cnbcindonesia.com/embed/tv
+Nasional|DAAI TV|Kisah nyata dan kemanusiaan|2F8F5B|https://pull.daaiplus.com/live-DAAIPLUS/live-DAAIPLUS_HD.m3u8
+Nasional|TVRI World|Indonesia untuk dunia|1B7FA8|https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8
+Nasional|TVRI Sport|Olahraga nasional dan dunia|1E7F5B|https://ott-balancer.tvri.go.id/live/eds/SportHD/hls/SportHD.m3u8
+Nasional|The Indonesia Channel|Indonesia dalam bahasa Inggris|1B7FA8|https://restreamer.indonusa.id:8443/d5f4ad43-1b5a-4b0f-8bef-5b37224ed221.m3u8
+Nasional|TVR Parlemen|Siaran DPR RI|8C2A2A|youtube:UCK-mqog3-tfRX8Zu5zcz9DQ
+Nasional|RRI NET|Radio Republik Indonesia dengan gambar|1E5BD8|youtube:UCyUr8PM0PFwYQAy5yUPH36Q
+Anak|PBS Kids|Belajar dan bermain, bahasa Inggris|2A8A3E|https://livestream.pbskids.org/out/v1/aa31792fee094b24b09045483f04d150/hast.m3u8
+Anak|ToonGoggles|Kartun, bahasa Inggris|E0762A|https://d1eg24xrsfr6kv.cloudfront.net/tg/tg/tg.m3u8
+Anak|EBS Kids|Animasi dari Korea|E0367A|https://ebsonair.ebs.co.kr/ebsufamilypc/familypc1m/playlist.m3u8
+Anak|Akili Kids|Belajar sambil bermain, bahasa Inggris|7A3BC4|https://m6.livecdn.io/akilikids.co.ke/akilikids.smil/playlist.m3u8
+Anak|Atfal TV|Tontonan anak Islami, bahasa Arab|1B7FA8|https://5aafcc5de91f1.streamlock.net/atfal1.com/atfal2/playlist.m3u8
+Anak|TraLaLa|Lagu dan kartun dari Rumania|C2347A|https://hls01ns.antenaplay.ro/hls/tralala-hd/index.m3u8
+Anak|TVG Infantil|Kartun dari Spanyol|1F6FB8|https://crtvg-infantil-schlive.flumotion.cloud/crtvglive/smil:channel5PRG.smil/playlist.m3u8
+Dunia|Al Jazeera|Berita dunia dari Doha|C98A1B|https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
+Dunia|DW|Berita dari Jerman|0A4FB3|https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8
+Dunia|France 24|Berita dari Paris|1590C9|https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_2300.m3u8
+Dunia|NHK World|Jepang untuk dunia|2A6FB5|youtube:UCSPEjw8F2nQDtmUKPFNF7_A
+Dunia|CNA|Berita Asia dari Singapura|C4242F|https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8
+Dunia|TRT World|Berita dari Istanbul|168A9E|https://tv-trtworld.medya.trt.com.tr/master.m3u8
+Dunia|Arirang|Korea untuk dunia|3157B0|https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8
+Dunia|Euronews|Berita Eropa|1D3E78|https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8
+Dunia|Bloomberg|Bisnis dan pasar|5B3FD1|https://bloomberg.com/media-manifest/streams/asia.m3u8
+Dunia|CGTN|Berita dari Tiongkok|1C4FA0|https://english-livebkali.cgtn.com/live/encgtn.m3u8
+Dunia|CGTN Documentary|Film dokumenter|2C7A5A|https://english-livebkali.cgtn.com/live/doccgtn.m3u8
+Dunia|ABC Australia|Berita dari Australia|20688F|https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8
+Dunia|NDTV|Berita dari India|C22A2A|https://ndtv24x7elemarchana.akamaized.net/hls/live/2003678/ndtv24x7/master.m3u8
+Dunia|VOA|Voice of America|2A5CA8|https://voa-ingest.akamaized.net/hls/live/2033874/tvmc06/playlist.m3u8
+Dunia|Africanews|Berita Afrika|B8741A|https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8
+Dunia|Al Jazeera Arabic|Berita berbahasa Arab|A8701A|https://live-hls-apps-aja-fa.getaj.net/AJA/index.m3u8
+Dunia|Sky News Arabia|Berita berbahasa Arab|8C1F3A|youtube:UCIJXOvggjKtCagMfxvcCzAA
+Islami|Makkah Live|Masjidil Haram dan tilawah|1F6B4A|https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8
+Islami|Rodja TV|Kajian Islam|2E7D5B|https://rodjatv.com/rodjatv/live.m3u8
+Islami|TV9 Nusantara|Santun menyejukkan|2A8A3E|https://5bf7b725107e5.streamlock.net/tv9/tv9/playlist.m3u8
+Islami|MQTV|Manajemen qolbu|1C7C8C|https://5bf7b725107e5.streamlock.net/mqtv/mqtv/playlist.m3u8
+Islami|Ahsan TV|Dakwah dan keluarga|3A6EA5|https://5bf7b725107e5.streamlock.net/ahsantv/ahsantv/playlist.m3u8
+Islami|Al-Iman TV|Kajian dan tilawah|4A7A2A|https://tv.aliman.id/aliman/live.m3u8
+Islami|Madani TV|Kajian dan keluarga|1C7C8C|https://stream.asianastream.com/madani/madanitv.smil/playlist.m3u8
+Islami|Al Wafa Tarim|Kajian dari Tarim|2E6B3A|https://ammedia.siar.us/ammedia/live/playlist.m3u8
+Islami|TVMu|Televisi Muhammadiyah|1F5FB8|youtube:UCQ6rjPZ_Zj7yK9A5jJWCohA
+Daerah|TVRI Aceh|Siaran daerah Aceh|1E5BD8|https://ott-balancer.tvri.go.id/live/eds/Aceh/hls/Aceh.m3u8
+Daerah|TVRI Sumatera Utara|Siaran daerah Sumatera Utara|1B7FA8|https://ott-balancer.tvri.go.id/live/eds/Sumut/hls/Sumut.m3u8
+Daerah|TVRI Sumatera Barat|Siaran daerah Sumatera Barat|2F8F5B|https://ott-balancer.tvri.go.id/live/eds/Sumbar/hls/Sumbar.m3u8
+Daerah|TVRI Jambi|Siaran daerah Jambi|7A3BC4|https://ott-balancer.tvri.go.id/live/eds/Jambi/hls/Jambi.m3u8
+Daerah|TVRI Bengkulu|Siaran daerah Bengkulu|C25A1F|https://ott-balancer.tvri.go.id/live/eds/Bengkulu/hls/Bengkulu.m3u8
+Daerah|TVRI Sumatera Selatan|Siaran daerah Sumatera Selatan|B8321F|https://ott-balancer.tvri.go.id/live/eds/Sumsel/hls/Sumsel.m3u8
+Daerah|TVRI Lampung|Siaran daerah Lampung|1E5BD8|https://ott-balancer.tvri.go.id/live/eds/Lampung/hls/Lampung.m3u8
+Daerah|TVRI Bangka Belitung|Siaran daerah Bangka Belitung|1B7FA8|https://ott-balancer.tvri.go.id/live/eds/Babel/hls/Babel.m3u8
+Daerah|TVRI Jakarta|Siaran daerah Jakarta|2F8F5B|https://ott-balancer.tvri.go.id/live/eds/DKI/hls/DKI.m3u8
+Daerah|TVRI Jawa Barat|Siaran daerah Jawa Barat|7A3BC4|https://ott-balancer.tvri.go.id/live/eds/Jabar/hls/Jabar.m3u8
+Daerah|TVRI Jawa Tengah|Siaran daerah Jawa Tengah|C25A1F|https://ott-balancer.tvri.go.id/live/eds/Jateng/hls/Jateng.m3u8
+Daerah|TVRI Yogyakarta|Siaran daerah Yogyakarta|B8321F|https://ott-balancer.tvri.go.id/live/eds/Jogjakarta/hls/Jogjakarta.m3u8
+Daerah|TVRI Jawa Timur|Siaran daerah Jawa Timur|1E5BD8|https://ott-balancer.tvri.go.id/live/eds/Jatim/hls/Jatim.m3u8
+Daerah|TVRI Bali|Siaran daerah Bali|1B7FA8|https://ott-balancer.tvri.go.id/live/eds/Bali/hls/Bali.m3u8
+Daerah|TVRI Nusa Tenggara Barat|Siaran daerah Nusa Tenggara Barat|2F8F5B|https://ott-balancer.tvri.go.id/live/eds/NTB/hls/NTB.m3u8
+Daerah|TVRI Nusa Tenggara Timur|Siaran daerah Nusa Tenggara Timur|7A3BC4|https://ott-balancer.tvri.go.id/live/eds/NTT/hls/NTT.m3u8
+Daerah|TVRI Kalimantan Barat|Siaran daerah Kalimantan Barat|C25A1F|https://ott-balancer.tvri.go.id/live/eds/Kalbar/hls/Kalbar.m3u8
+Daerah|TVRI Kalimantan Tengah|Siaran daerah Kalimantan Tengah|B8321F|https://ott-balancer.tvri.go.id/live/eds/Kalteng/hls/Kalteng.m3u8
+Daerah|TVRI Kalimantan Selatan|Siaran daerah Kalimantan Selatan|1E5BD8|https://ott-balancer.tvri.go.id/live/eds/Kalsel/hls/Kalsel.m3u8
+Daerah|TVRI Sulawesi Utara|Siaran daerah Sulawesi Utara|1B7FA8|https://ott-balancer.tvri.go.id/live/eds/Sulut/hls/Sulut.m3u8
+Daerah|TVRI Gorontalo|Siaran daerah Gorontalo|2F8F5B|https://ott-balancer.tvri.go.id/live/eds/Gorontalo/hls/Gorontalo.m3u8
+Daerah|TVRI Sulawesi Tengah|Siaran daerah Sulawesi Tengah|7A3BC4|https://ott-balancer.tvri.go.id/live/eds/Sulteng/hls/Sulteng.m3u8
+Daerah|TVRI Sulawesi Barat|Siaran daerah Sulawesi Barat|C25A1F|https://ott-balancer.tvri.go.id/live/eds/Sulbar/hls/Sulbar.m3u8
+Daerah|TVRI Sulawesi Selatan|Siaran daerah Sulawesi Selatan|B8321F|https://ott-balancer.tvri.go.id/live/eds/Sulsel/hls/Sulsel.m3u8
+Daerah|TVRI Sulawesi Tenggara|Siaran daerah Sulawesi Tenggara|1E5BD8|https://ott-balancer.tvri.go.id/live/eds/Sultra/hls/Sultra.m3u8
+Daerah|TVRI Papua Barat|Siaran daerah Papua Barat|1B7FA8|https://ott-balancer.tvri.go.id/live/eds/Pabar/hls/Pabar.m3u8
+Daerah|TVRI Papua|Siaran daerah Papua|2F8F5B|https://ott-balancer.tvri.go.id/live/eds/Papua/hls/Papua.m3u8
+Daerah|Banten TV|Siaran daerah Banten|1C7C8C|https://5bf7b725107e5.streamlock.net/bantentv/bantentv/playlist.m3u8
+Daerah|BMS TV|Banyumas dan sekitarnya|B8321F|https://5bf7b725107e5.streamlock.net/bmstv/bmstv/playlist.m3u8
+Daerah|TATV|Solo dan sekitarnya|2F8F5B|https://v2.siar.us/tatv/live.sdp/playlist.m3u8
+Daerah|JTV|Jawa Timur|C2341F|youtube:UChcbVcSElDI3JmhA8BpJUPA
+Daerah|Jawa Pos TV|Jawa Timur|1C5FA8|youtube:UC2Zkncs5q8Wbfcq_4Lb9W3A
+Daerah|Jogja TV|Yogyakarta|7A3BC4|youtube:UCNxNFeDn5uBa8zDoKbxBUTg
+Daerah|Puja TV Aceh|Aceh|2F8F5B|https://pujatv.siar.us/live/pujatv.m3u8
+Daerah|Banjar TV|Kalimantan Selatan|1B7FA8|https://banjartv.siar.us/banjartv/live/playlist.m3u8
+Daerah|Duta TV|Banjarmasin|2A6FB5|https://dutatv.siar.us/dutatv/live/playlist.m3u8
+Daerah|TV Tabalong|Tabalong, Kalimantan Selatan|2F8F5B|https://5bf7b725107e5.streamlock.net/tvtabalong/tvtabalong/playlist.m3u8
+Daerah|Dhoho TV|Kediri dan sekitarnya|C25A1F|https://dhohotv.siar.us/dhohotv/live/playlist.m3u8
+Daerah|Kilisuci TV|Kediri|B8321F|https://5bf7b725107e5.streamlock.net/kstv/kstv/playlist.m3u8
+Daerah|Radar Tasikmalaya TV|Tasikmalaya dan sekitarnya|1E5BD8|https://v2.siar.us/radartasikmalaya/live/playlist.m3u8
+Daerah|Salira TV|Jawa Barat|7A3BC4|https://live.salira.tv/p/3870/hybrid/play.m3u8
+Daerah|Jambi TV|Jambi|2A6FB5|https://jambitv.globaldigitalcore.com/hls/sah5tu7Eiveepohyieyie3OoteL2anga.m3u8
+Daerah|Ficom Channel|Siaran lokal|2C7A5A|https://v3.siar.us/ficomchannel/live/playlist.m3u8

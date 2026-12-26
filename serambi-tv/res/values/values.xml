@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Serambi TV</string>
+    <style name="Tv" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/dasar</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:statusBarColor">@color/dasar</item>
+        <item name="android:navigationBarColor">@color/dasar</item>
+    </style>
+    <color name="dasar">#070914</color>
+</resources>
