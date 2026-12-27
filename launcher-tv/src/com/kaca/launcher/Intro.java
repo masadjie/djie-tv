@@ -100,7 +100,7 @@ final class Intro extends View {
             pane.addRoundRect(box, 26 * u, 26 * u, Path.Direction.CW);
             c.save();
             c.clipPath(pane);
-            c.drawColor((int) (0x9E * in * show) << 24 | 0x2A2440);
+            c.drawColor((int) (0xC4 * in * show) << 24 | 0x8460AC);
             light(c, sx, sy, 98 * u, in * show);
             light(c, sx, sy, 62 * u, .8f * in * show);
             float beam = box.left - 60 * u + (box.width() + 120 * u) * ease(t, 1.5f, 2.6f);
